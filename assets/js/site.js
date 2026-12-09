@@ -299,7 +299,7 @@
           "</div>" +
           '<div class="footer-bottom">' +
             "<span>© " + new Date().getFullYear() + " " + (CFG.name || "Ryzen SMP") + ". Not affiliated with Mojang or Microsoft.</span>" +
-            '<span class="legal"><a href="login.html">Login</a><a href="suggestions.html">Contact</a></span>' +
+            '<span class="legal"><a href="login.html">Login</a><a href="admin.html">Admin</a><a href="suggestions.html">Contact</a></span>' +
           "</div>" +
         "</div>" +
       "</footer>";
@@ -502,6 +502,23 @@
 
   /* ---------------- Page helpers ---------------- */
 
+  function applyText() {
+    var text = CFG.text || {};
+    var nodes = document.querySelectorAll("[data-text]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-text");
+      if (text[key]) nodes[i].textContent = text[key];
+    }
+
+    var mins = document.querySelectorAll("[data-rank-min]");
+    if (!mins.length) return;
+    var prices = (CFG.ranks || []).map(function (r) { return Number(r.price) || 0; });
+    var low = prices.length ? Math.min.apply(null, prices) : 0;
+    for (var j = 0; j < mins.length; j++) {
+      mins[j].textContent = "Ranks from " + money(low) + ", one time only";
+    }
+  }
+
   function initIp() {
     var ip = (CFG.ip || "").trim();
     var displays = document.querySelectorAll("[data-ip]");
@@ -612,6 +629,7 @@
     renderCart();
     renderProducts("ranks-grid");
     initIp();
+    applyText();
     initNavToggle();
     initReveal();
   }
