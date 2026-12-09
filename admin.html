@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website editor — Ryzen SMP</title>
-<meta name="description" content="Staff editor for the Ryzen SMP store. Change the server details, home page text and ranks, then save them to the live site.">
+<meta name="description" content="Staff editor for the Ryzen SMP store. Change the server details, home page words, ranks and extra items, upload images, then save them to the live site.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 20l14 26 14-26' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="assets/css/pages.css">
 <link rel="stylesheet" href="assets/css/minecraft.css">
 <link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="assets/css/images.css">
 <script>try{var t=localStorage.getItem("ryzen-theme");if(t==="blue"||t==="purple")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body data-page="admin">
@@ -25,138 +26,185 @@
       <p class="crumb"><a href="index.html">Home</a> / Admin</p>
       <span class="badge badge--blue">Staff only</span>
       <h1 style="margin-top:16px">Website editor</h1>
-      <p>Change the server details, the home page words and the ranks. Press Save and the live site changes in about one minute.</p>
+      <p>Change the server details, the home page words, the ranks and the extra items. Add your own pictures. Press Save and the live site changes in about one minute.</p>
     </div>
   </header>
 
   <section class="section" style="padding-top:10px">
     <div class="container">
-      <div class="admin-note">
-        <strong>Keep the key private.</strong>
-        Anyone can open this page. Only a correct GitHub key can save changes.
-        The browser keeps the key on this device only.
-      </div>
 
-      <!-- Step 1: connect -->
-      <div class="panel panel--grad admin-panel" id="connect-panel">
-        <h3>1. Connect to GitHub</h3>
-        <p class="admin-hint">Paste a GitHub key that can change only this store repository.</p>
-
+      <!-- Step 0: staff password -->
+      <div class="panel panel--grad admin-panel gate-panel" id="gate-panel">
+        <h3>Staff password</h3>
+        <p class="admin-hint">Type the staff password to open the editor.</p>
         <div class="admin-grid">
           <div class="field">
-            <span class="admin-label">GitHub key</span>
-            <input class="input" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
-          </div>
-          <div class="field">
-            <span class="admin-label">Repository</span>
-            <input class="input" id="repo" type="text" autocomplete="off" spellcheck="false" value="ItzMz12/valoria-smp-store">
-          </div>
-          <div class="field">
-            <span class="admin-label">Branch</span>
-            <input class="input" id="branch" type="text" autocomplete="off" spellcheck="false" value="main">
+            <span class="admin-label">Password</span>
+            <input class="input" id="gate-pass" type="password" autocomplete="current-password" spellcheck="false" placeholder="Staff password">
           </div>
         </div>
-
         <div class="admin-actions">
-          <button class="btn btn-primary" id="connect-btn" type="button">Connect</button>
-          <button class="btn btn-ghost" id="forget-btn" type="button">Forget key</button>
-          <span class="admin-status" id="connect-status" role="status" aria-live="polite"></span>
+          <button class="btn btn-primary" id="gate-btn" type="button">Unlock editor</button>
+          <span class="admin-status" id="gate-status" role="status" aria-live="polite"></span>
         </div>
-
-        <details class="admin-help">
-          <summary>How to make a key</summary>
-          <ol>
-            <li>Sign in to GitHub with the account that owns the store repository.</li>
-            <li>Open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
-            <li>Repository access: <strong>Only select repositories</strong> → <strong>valoria-smp-store</strong>.</li>
-            <li>Repository permissions → <strong>Contents: Read and write</strong>. Leave the other permissions as they are.</li>
-            <li>Pick a short expiry date and generate the key. Copy it once and paste it above.</li>
-          </ol>
-          <p>A key for one repository cannot change your other repositories. Do not share it and do not put it in the site files.</p>
-        </details>
+        <p class="admin-hint" style="margin:14px 0 0">
+          The password stops people who do not know it. The GitHub key is still the real lock: only a correct key can save changes.
+        </p>
       </div>
 
-      <!-- Step 2: edit -->
-      <div id="editor" hidden>
-        <div class="save-bar">
-          <button class="btn btn-primary" id="save-btn" type="button">Save to website</button>
-          <button class="btn btn-ghost" id="reload-btn" type="button">Reload from website</button>
-          <a class="btn btn-ghost btn-sm" id="last-commit" href="#" target="_blank" rel="noopener" hidden>See the last save</a>
-          <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">Open the live site</a>
-          <button class="btn btn-ghost btn-sm" id="change-key" type="button">Change key</button>
-          <span class="admin-status" id="admin-status" role="status" aria-live="polite"></span>
+      <div id="staff-area" hidden>
+        <div class="admin-note">
+          <strong>Keep the key private.</strong>
+          Anyone can open this page. The password opens the editor; only a correct GitHub key can save changes.
+          The browser keeps the key on this device only.
         </div>
 
-        <div class="panel admin-panel">
-          <h3>2. Server details</h3>
+        <!-- Step 1: connect -->
+        <div class="panel panel--grad admin-panel" id="connect-panel">
+          <h3>1. Connect to GitHub</h3>
+          <p class="admin-hint">Paste a GitHub key that can change only this store repository.</p>
+
           <div class="admin-grid">
             <div class="field">
-              <span class="admin-label">Server name</span>
-              <input class="input" id="f-name" type="text">
+              <span class="admin-label">GitHub key</span>
+              <input class="input" id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
             </div>
             <div class="field">
-              <span class="admin-label">Season label</span>
-              <input class="input" id="f-season" type="text">
+              <span class="admin-label">Repository</span>
+              <input class="input" id="repo" type="text" autocomplete="off" spellcheck="false" value="ItzMz12/valoria-smp-store">
             </div>
             <div class="field">
-              <span class="admin-label">Server address</span>
-              <input class="input" id="f-ip" type="text" spellcheck="false">
-            </div>
-            <div class="field">
-              <span class="admin-label">Currency sign (leave empty for plain numbers)</span>
-              <input class="input" id="f-currency" type="text" spellcheck="false" placeholder="e.g. $">
-            </div>
-            <div class="field">
-              <span class="admin-label">Discord invite</span>
-              <input class="input" id="f-discord" type="text" spellcheck="false">
+              <span class="admin-label">Branch</span>
+              <input class="input" id="branch" type="text" autocomplete="off" spellcheck="false" value="main">
             </div>
           </div>
+
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="connect-btn" type="button">Connect</button>
+            <button class="btn btn-ghost" id="forget-btn" type="button">Forget key</button>
+            <span class="admin-status" id="connect-status" role="status" aria-live="polite"></span>
+          </div>
+
+          <details class="admin-help">
+            <summary>How to make a key</summary>
+            <ol>
+              <li>Sign in to GitHub with the account that owns the store repository.</li>
+              <li>Open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.</li>
+              <li>Repository access: <strong>Only select repositories</strong> → <strong>valoria-smp-store</strong>.</li>
+              <li>Repository permissions → <strong>Contents: Read and write</strong>. Leave the other permissions as they are.</li>
+              <li>Pick a short expiry date and generate the key. Copy it once and paste it above.</li>
+            </ol>
+            <p>A key for one repository cannot change your other repositories. Do not share it and do not put it in the site files.</p>
+          </details>
         </div>
 
-        <div class="panel admin-panel">
-          <h3>3. Home page words</h3>
-          <div class="admin-grid">
-            <div class="field">
-              <span class="admin-label">Big title, first part</span>
-              <input class="input" id="t-hero-lead" type="text">
-            </div>
-            <div class="field">
-              <span class="admin-label">Big title, coloured part</span>
-              <input class="input" id="t-hero-accent" type="text">
-            </div>
+        <!-- Step 2: edit -->
+        <div id="editor" hidden>
+          <div class="save-bar">
+            <button class="btn btn-primary" id="save-btn" type="button">Save to website</button>
+            <button class="btn btn-ghost" id="reload-btn" type="button">Reload from website</button>
+            <a class="btn btn-ghost btn-sm" id="last-commit" href="#" target="_blank" rel="noopener" hidden>See the last save</a>
+            <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">Open the live site</a>
+            <button class="btn btn-ghost btn-sm" id="change-key" type="button">Change key</button>
+            <button class="btn btn-ghost btn-sm" id="lock-btn" type="button">Lock editor</button>
+            <span class="admin-status" id="admin-status" role="status" aria-live="polite"></span>
           </div>
-          <div class="field">
-            <span class="admin-label">Intro line under the title</span>
-            <textarea class="input" id="t-hero-sub" rows="3"></textarea>
-          </div>
-          <div class="admin-grid" style="margin-top:16px">
-            <div class="field">
-              <span class="admin-label">About heading</span>
-              <input class="input" id="t-about-title" type="text">
-            </div>
-            <div class="field">
-              <span class="admin-label">Ranks heading</span>
-              <input class="input" id="t-ranks-title" type="text">
-            </div>
-          </div>
-          <div class="field">
-            <span class="admin-label">About line</span>
-            <textarea class="input" id="t-about-sub" rows="3"></textarea>
-          </div>
-        </div>
 
-        <div class="panel admin-panel">
-          <div class="admin-row-head">
-            <h3>4. Ranks and prices</h3>
-            <button class="btn btn-ghost btn-sm" id="add-rank" type="button">Add a rank</button>
+          <div class="panel admin-panel">
+            <h3>2. Server details</h3>
+            <div class="admin-grid">
+              <div class="field">
+                <span class="admin-label">Server name</span>
+                <input class="input" id="f-name" type="text">
+              </div>
+              <div class="field">
+                <span class="admin-label">Season label</span>
+                <input class="input" id="f-season" type="text">
+              </div>
+              <div class="field">
+                <span class="admin-label">Server address</span>
+                <input class="input" id="f-ip" type="text" spellcheck="false">
+              </div>
+              <div class="field">
+                <span class="admin-label">Currency sign (leave empty for plain numbers)</span>
+                <input class="input" id="f-currency" type="text" spellcheck="false" placeholder="e.g. $">
+              </div>
+              <div class="field">
+                <span class="admin-label">Discord invite</span>
+                <input class="input" id="f-discord" type="text" spellcheck="false">
+              </div>
+            </div>
           </div>
-          <p class="admin-hint">The prices show as plain numbers. The order here is the order on the Ranks page.</p>
-          <div id="ranks-editor"></div>
-        </div>
 
-        <p class="admin-hint" id="admin-foot">
-          Changes save to <code>assets/js/data.js</code> in the repository. GitHub Pages publishes the new site in about one minute.
-        </p>
+          <div class="panel admin-panel">
+            <h3>3. Home page words</h3>
+            <div class="admin-grid">
+              <div class="field">
+                <span class="admin-label">Big title, first part</span>
+                <input class="input" id="t-hero-lead" type="text">
+              </div>
+              <div class="field">
+                <span class="admin-label">Big title, coloured part</span>
+                <input class="input" id="t-hero-accent" type="text">
+              </div>
+            </div>
+            <div class="field">
+              <span class="admin-label">Intro line under the title</span>
+              <textarea class="input" id="t-hero-sub" rows="3"></textarea>
+            </div>
+            <div class="img-field" data-img-field="heroImage" style="margin-top:16px">
+              <span class="admin-label">Banner picture on the home page (empty = no banner)</span>
+              <div class="img-row">
+                <span class="img-thumb" data-thumb><span>No picture</span></span>
+                <div class="img-tools">
+                  <label class="btn btn-ghost btn-sm upload-btn">Upload picture
+                    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" data-upload hidden>
+                  </label>
+                  <button class="mini-btn" type="button" data-img-clear>Clear picture</button>
+                </div>
+              </div>
+              <input class="input" data-field="img" id="t-hero-image" type="text" spellcheck="false" placeholder="assets/img/uploads/... or a web link">
+            </div>
+            <div class="admin-grid" style="margin-top:16px">
+              <div class="field">
+                <span class="admin-label">About heading</span>
+                <input class="input" id="t-about-title" type="text">
+              </div>
+              <div class="field">
+                <span class="admin-label">Ranks heading</span>
+                <input class="input" id="t-ranks-title" type="text">
+              </div>
+            </div>
+            <div class="field">
+              <span class="admin-label">About line</span>
+              <textarea class="input" id="t-about-sub" rows="3"></textarea>
+            </div>
+          </div>
+
+          <div class="panel admin-panel">
+            <div class="admin-row-head">
+              <h3>4. Ranks and prices</h3>
+              <button class="btn btn-ghost btn-sm" id="add-rank" type="button">Add a rank</button>
+            </div>
+            <p class="admin-hint">The prices show as plain numbers. The order here is the order on the Ranks page. You can upload a picture for a rank in place of the icon.</p>
+            <div id="ranks-editor" class="admin-list"></div>
+          </div>
+
+          <div class="panel admin-panel">
+            <div class="admin-row-head">
+              <h3>5. Extra items</h3>
+              <button class="btn btn-ghost btn-sm" id="add-item" type="button">Add an item</button>
+            </div>
+            <p class="admin-hint">Add other things to the store: crates, keys, cosmetics, event passes. They show on the Ranks page under the ranks and work in the cart.</p>
+            <div id="items-editor" class="admin-list"></div>
+            <p class="admin-hint" id="no-items-hint">No extra items yet. Press “Add an item” to make one.</p>
+          </div>
+
+          <p class="admin-hint" id="admin-foot">
+            Changes save to <code>assets/js/data.js</code> in the repository. Uploaded pictures go to <code>assets/img/uploads/</code>.
+            GitHub Pages publishes the new site in about one minute.
+          </p>
+        </div>
       </div>
     </div>
   </section>
