@@ -12,8 +12,21 @@ Website for the Ryzen SMP Minecraft server. Static HTML, CSS and JavaScript. No 
 | `ranks.html` | Ranks with cart checkout through Discord |
 | `suggestions.html` | Suggestion form: prepares a message and opens Discord |
 | `login.html` | Sign in with a Minecraft name, saved in the browser |
+| `admin.html` | Staff editor: changes the site data and saves it to GitHub |
 
-## Edit the site
+## Edit the site in the browser
+
+Staff can change the server details, the home page words and the ranks from
+`admin.html` (there is an Admin link in the footer).
+
+1. Make a fine-grained GitHub key for the repository with **Contents: Read and write**.
+2. Open `admin.html`, paste the key and press **Connect**.
+3. Change the fields and press **Save to website**.
+
+A save is a commit to `assets/js/data.js`, so GitHub Pages publishes it in about one minute.
+The key stays in that browser only. Anyone can open the page, but no one can save without a valid key.
+
+## Edit the files by hand
 
 Open `assets/js/data.js`. All settings live there:
 
@@ -24,12 +37,14 @@ window.VALORIA = {
   ip: "sg.valoriasmp.fun",                       // server address shown on the site
   currency: "",                                  // symbol before prices, e.g. "$" or "₹"
   discord: "https://discord.gg/gap5XXab9G",      // invite link
+  text: { ... },                                 // home page words
   ranks: [ ... ]
 };
 ```
 
 - **Server IP:** set `ip`. The address appears in the hero box, the server card and the join steps, and the Copy IP button uses it.
 - **Prices and perks:** edit the `ranks` list. Each rank needs `id`, `name`, `price`, `tagline`, `icon` and `perks`.
+- **Home page words:** edit `text`. The editor writes the same fields.
 - **Currency:** set `currency` to a symbol. Leave `""` to show plain numbers.
 - **Discord link:** change `discord` once and every button updates.
 - **Colors:** the site has two colour options, blue gradient and purple gradient. The Theme button in the navigation switches them and saves the choice in the browser. Edit the gradients in `assets/css/minecraft.css`. The Minecraft look (block grid, pixel headings, blocky panels) also lives in that file.
