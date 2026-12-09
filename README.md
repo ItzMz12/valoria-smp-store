@@ -9,22 +9,43 @@ Website for the Ryzen SMP Minecraft server. Static HTML, CSS and JavaScript. No 
 | `index.html` | Homepage: short server introduction, features, two concepts, how to join |
 | `concept.html` | Plasma SMP guide: the 12 Plasmas, commands, Mythic items |
 | `altar.html` | Altar SMP concept: custom weapons, legendary items, abilities, PvP, progression |
-| `ranks.html` | Ranks with cart checkout through Discord |
+| `ranks.html` | Ranks, extra items and cart checkout through Discord |
 | `suggestions.html` | Suggestion form: prepares a message and opens Discord |
 | `login.html` | Sign in with a Minecraft name, saved in the browser |
-| `admin.html` | Staff editor: changes the site data and saves it to GitHub |
+| `admin.html` | Staff editor: changes the site data, uploads pictures and saves it to GitHub |
+| `assets/img/uploads/` | Pictures uploaded from the staff editor |
 
 ## Edit the site in the browser
 
-Staff can change the server details, the home page words and the ranks from
-`admin.html` (there is an Admin link in the footer).
+Staff can change the server details, the home page words, the ranks and the extra
+items from `admin.html` (there is an Admin link in the footer).
 
-1. Make a fine-grained GitHub key for the repository with **Contents: Read and write**.
-2. Open `admin.html`, paste the key and press **Connect**.
-3. Change the fields and press **Save to website**.
+1. Open `admin.html` and type the staff password.
+2. Make a fine-grained GitHub key for the repository with **Contents: Read and write**.
+3. Paste the key and press **Connect**.
+4. Change the fields and press **Save to website**.
+
+You can also:
+
+- **Upload pictures.** Press “Upload picture” on a rank, an item or the home page banner.
+  The file goes to `assets/img/uploads/` and shows on the site after the save.
+  PNG, JPG, WEBP, GIF and SVG work, up to 2 MB each.
+- **Add ranks** with “Add a rank” and **add other items** (crates, keys, cosmetics,
+  event passes) with “Add an item”. Extra items show on the Ranks page and work in the cart.
+- **Move or remove** any rank or item with the arrow and Remove buttons.
 
 A save is a commit to `assets/js/data.js`, so GitHub Pages publishes it in about one minute.
 The key stays in that browser only. Anyone can open the page, but no one can save without a valid key.
+
+### Staff password
+
+The password is `ValoriaStoreAd`. The page keeps the editor open for the rest of the
+browser tab session; the **Lock editor** button closes it again.
+
+The password is checked in the page itself, so it only stops people who do not know it.
+The real lock is the GitHub key: without a valid key nothing can be saved.
+To change the password, edit `PASS_B64` in `assets/js/admin.js`. It holds the password
+in Base64 form. Make it with `btoa("new password")` in the browser console.
 
 ## Edit the files by hand
 
@@ -37,21 +58,24 @@ window.VALORIA = {
   ip: "sg.valoriasmp.fun",                       // server address shown on the site
   currency: "",                                  // symbol before prices, e.g. "$" or "₹"
   discord: "https://discord.gg/gap5XXab9G",      // invite link
-  text: { ... },                                 // home page words
-  ranks: [ ... ]
+  text: { ... },                                 // home page words, plus text.heroImage
+  ranks: [ ... ],
+  items: [ ... ]                                 // extra store items, same shape as a rank
 };
 ```
 
 - **Server IP:** set `ip`. The address appears in the hero box, the server card and the join steps, and the Copy IP button uses it.
-- **Prices and perks:** edit the `ranks` list. Each rank needs `id`, `name`, `price`, `tagline`, `icon` and `perks`.
-- **Home page words:** edit `text`. The editor writes the same fields.
+- **Prices and perks:** edit the `ranks` list. Each rank needs `id`, `name`, `price`, `tagline`, `icon` and `perks`. Add `img` to show a picture in place of the icon.
+- **Extra items:** edit the `items` list. It has the same shape as a rank, so the same fields work.
+- **Home page words and banner:** edit `text`. Set `text.heroImage` to a picture path or web link to show a banner under the hero.
+- **Pictures:** uploaded files are stored as a path such as `assets/img/uploads/vip-1.png`. You can also paste a full web link.
 - **Currency:** set `currency` to a symbol. Leave `""` to show plain numbers.
 - **Discord link:** change `discord` once and every button updates.
 - **Colors:** the site has two colour options, blue gradient and purple gradient. The Theme button in the navigation switches them and saves the choice in the browser. Edit the gradients in `assets/css/minecraft.css`. The Minecraft look (block grid, pixel headings, blocky panels) also lives in that file.
 
 ## How checkout works
 
-1. A visitor adds a rank to the cart.
+1. A visitor adds a rank or an item to the cart.
 2. In the cart they type their Minecraft username.
 3. "Checkout on Discord" copies the full order to the clipboard and opens the Discord invite.
 4. The visitor pastes the order in a store ticket and staff complete the payment and delivery.
