@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Server Status — Valoria SMP</title>
+<meta name="description" content="Live status of the Valoria SMP Minecraft server, store and Discord. Player counts update every minute.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 20l14 26 14-26' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="status">
+<div id="site-nav"></div>
+
+<main>
+  <header class="page-head">
+    <div class="container">
+      <p class="crumb"><a href="index.html">Home</a> / Server status</p>
+      <span class="badge badge--amber" id="head-badge"><span class="dot"></span> Coming Soon</span>
+      <h1 style="margin-top:16px">Server status</h1>
+      <p>Live status for the Minecraft server, the store and the Discord. The server IP is not public yet, so live checks start on launch day. This page mirrors the <strong>#server-status</strong> channel.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:10px">
+    <div class="container">
+      <div class="status-hero">
+        <div class="status-top">
+          <div class="status-big">
+            <div class="status-orb" id="status-orb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+            </div>
+            <div>
+              <h2 id="status-title">Coming Soon</h2>
+              <p id="status-sub">Valoria SMP · Season 1</p>
+            </div>
+          </div>
+          <span class="badge badge--amber" id="status-badge"><span class="dot"></span> Waiting for IP</span>
+        </div>
+
+        <div class="status-metrics">
+          <div class="metric"><span>Status</span><strong id="m-status">Coming soon</strong></div>
+          <div class="metric"><span>Players online</span><strong id="m-players">—</strong></div>
+          <div class="metric"><span>Version</span><strong id="m-version">1.21 · Java</strong></div>
+          <div class="metric"><span>Address</span><strong data-ip>Coming Soon</strong></div>
+        </div>
+
+        <p class="sc-foot">
+          <span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span>
+          Last check: <span id="status-updated">not started</span> · Refreshes every 60 seconds
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Service status</p>
+        <h2>Everything at a glance</h2>
+      </div>
+      <div class="panel">
+        <div class="timeline">
+          <div class="tl-row">
+            <span>Minecraft server</span>
+            <span><span class="badge badge--amber" id="svc-server"><span class="dot"></span> Coming Soon</span></span>
+            <span>Launch day</span>
+          </div>
+          <div class="tl-row">
+            <span>Store checkout</span>
+            <span><span class="badge badge--green"><span class="dot"></span> Operational</span></span>
+            <span>Discord tickets</span>
+          </div>
+          <div class="tl-row">
+            <span>Discord community</span>
+            <span><span class="badge badge--green"><span class="dot"></span> Operational</span></span>
+            <span>24/7</span>
+          </div>
+          <div class="tl-row">
+            <span>Account login</span>
+            <span><span class="badge badge--amber"><span class="dot"></span> Coming Soon</span></span>
+            <span>After launch</span>
+          </div>
+          <div class="tl-row">
+            <span>Website</span>
+            <span><span class="badge badge--green"><span class="dot"></span> Operational</span></span>
+            <span>All pages</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">Updates</p>
+          <h2 style="font-size:clamp(1.7rem,3.2vw,2.4rem)">Where to hear it first</h2>
+          <p class="lead">Maintenance, restarts and launch news are posted in Discord before anything else. The status page and the channel always show the same state.</p>
+          <div class="steps" style="margin-top:28px">
+            <div class="step">
+              <span class="step-num"></span>
+              <div><h4>#announcements</h4><p>Launch date, IP release and season news.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num"></span>
+              <div><h4>#server-status</h4><p>Live player count and restart notices from the server bot.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num"></span>
+              <div><h4>#changelog</h4><p>Every plugin and store change, in plain words.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel panel--grad reveal">
+          <h3 style="font-size:1.25rem">Status notes</h3>
+          <ul class="perks" style="margin-top:18px">
+            <li>Planned restarts happen at 04:00 UTC</li>
+            <li>Restarts take under two minutes</li>
+            <li>Player counts update every 60 seconds</li>
+            <li>The IP stays hidden until launch day</li>
+            <li>Unexpected downtime is reported in Discord fast</li>
+          </ul>
+          <a class="btn btn-discord btn-block" style="margin-top:18px" href="https://discord.gg/gap5XXab9G" target="_blank" rel="noopener">Get updates in Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  /* Live status. When VALORIA.ip is filled in data.js, this reads the public
+     Minecraft server list API and shows online state, players and version. */
+  (function () {
+    var cfg = window.VALORIA || {};
+    var ip = (cfg.ip || "").trim();
+    var titleEl = document.getElementById("status-title");
+    var subEl = document.getElementById("status-sub");
+    var badgeEl = document.getElementById("status-badge");
+    var headBadge = document.getElementById("head-badge");
+    var orbEl = document.getElementById("status-orb");
+    var svcEl = document.getElementById("svc-server");
+    var updatedEl = document.getElementById("status-updated");
+
+    if (!ip) {
+      updatedEl.textContent = "waiting for the server IP";
+      return;
+    }
+
+    function setBadge(el, text, tone) {
+      el.className = "badge" + (tone ? " badge--" + tone : "");
+      el.innerHTML = '<span class="dot"></span> ' + text;
+    }
+
+    function render(data) {
+      var online = !!data.online;
+      var players = data.players || {};
+      titleEl.textContent = online ? "Online" : "Offline";
+      subEl.textContent = data.motd && data.motd.clean ? data.motd.clean.join(" ") : "Valoria SMP · Season 1";
+      orbEl.style.color = online ? "#34d399" : "#fb7185";
+      setBadge(badgeEl, online ? "Online" : "Offline", online ? "green" : "amber");
+      setBadge(headBadge, online ? "Online" : "Offline", online ? "green" : "amber");
+      setBadge(svcEl, online ? "Operational" : "Offline", online ? "green" : "amber");
+      document.getElementById("m-status").textContent = online ? "Online" : "Offline";
+      document.getElementById("m-players").textContent =
+        online ? (players.online || 0) + " / " + (players.max || "?") : "0";
+      document.getElementById("m-version").textContent = data.version || "1.21 · Java";
+      updatedEl.textContent = new Date().toLocaleTimeString();
+    }
+
+    function refresh() {
+      fetch("https://api.mcsrvstat.us/3/" + encodeURIComponent(ip), { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(render)
+        .catch(function () { updatedEl.textContent = "status check failed"; });
+    }
+
+    refresh();
+    setInterval(refresh, 60000);
+  })();
+</script>
+</body>
+</html>
