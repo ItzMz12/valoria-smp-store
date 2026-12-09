@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suggestions — Valoria SMP</title>
+<meta name="description" content="Suggest something to add, remove or change on Valoria SMP. Staff read every idea and reply in Discord.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 20l14 26 14-26' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="suggestions">
+<div id="site-nav"></div>
+
+<main>
+  <header class="page-head">
+    <div class="container">
+      <p class="crumb"><a href="index.html">Home</a> / Suggestions</p>
+      <span class="badge badge--blue">Your idea, our next update</span>
+      <h1 style="margin-top:16px">Suggestions</h1>
+      <p>Tell us what to add, remove or change. Staff read every suggestion each week, and the most upvoted ideas go into the next update.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:10px">
+    <div class="container">
+      <div class="split" style="align-items:start">
+        <div class="panel panel--grad">
+          <h3 style="font-size:1.35rem">Send a suggestion</h3>
+          <p style="color:#a5a6c8;font-size:0.9rem;margin-bottom:22px">Fill this in. We copy your text and open Discord so you can post it in <strong>#suggestions</strong>.</p>
+
+          <div class="alert alert--success" id="suggestion-done" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            <div><strong>Your suggestion is copied.</strong>Paste it in the #suggestions channel on Discord so the team can see and reply.</div>
+          </div>
+
+          <form class="form" id="suggestion-form" novalidate>
+            <div class="form-row">
+              <div class="field">
+                <label for="mc-username">Minecraft username</label>
+                <input class="input" id="mc-username" name="username" type="text" maxlength="32" placeholder="Your in-game name" autocomplete="username">
+              </div>
+              <div class="field">
+                <label for="suggestion-type">Type</label>
+                <select class="select" id="suggestion-type" name="type" required>
+                  <option value="Add">Add something</option>
+                  <option value="Remove">Remove something</option>
+                  <option value="Change">Change something</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="suggestion-category">Category</label>
+              <select class="select" id="suggestion-category" name="category">
+                <option value="Gameplay">Gameplay</option>
+                <option value="Economy">Economy</option>
+                <option value="Builds">Builds and world</option>
+                <option value="Events">Events</option>
+                <option value="Store">Store and ranks</option>
+                <option value="Discord">Discord</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="suggestion-title">Suggestion title <span class="req">*</span></label>
+              <input class="input" id="suggestion-title" name="title" type="text" maxlength="80" placeholder="For example: add a weekly build contest" required>
+              <span class="hint">Keep it short. One idea per suggestion.</span>
+            </div>
+
+            <div class="field">
+              <label for="suggestion-details">Details <span class="req">*</span></label>
+              <textarea class="textarea" id="suggestion-details" name="details" maxlength="1500" placeholder="What should change, and why would it make the server better?" required></textarea>
+              <span class="hint">At least 20 characters. Add examples if you have them.</span>
+            </div>
+
+            <label class="check">
+              <input type="checkbox" id="suggestion-contact" checked>
+              <span>Staff may contact me on Discord about this idea.</span>
+            </label>
+
+            <button class="btn btn-primary btn-block" type="submit">
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.3A17 17 0 0015.4 4l-.3.6a12.7 12.7 0 013.7 1.8 12.3 12.3 0 00-10.6 0 12.7 12.7 0 013.7-1.8L11.6 4a17 17 0 00-4.2 1.3C4.6 8.9 3.8 12.5 4.2 16a16.5 16.5 0 005 2.5l.8-1.3a10.6 10.6 0 01-1.7-.8l.4-.3a11.8 11.8 0 0010.1 0l.4.3c-.5.3-1.1.6-1.7.8l.8 1.3a16.5 16.5 0 005-2.5c.4-4.2-.8-7.8-3.7-10.7zM9.5 13.8c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7c.9 0 1.6.8 1.5 1.7 0 1-.6 1.7-1.5 1.7zm5 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7c.9 0 1.6.8 1.5 1.7 0 1-.6 1.7-1.5 1.7z"/></svg></span>
+              Copy and open Discord
+            </button>
+
+            <p class="form-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+              This page has no database. It prepares your message, copies it and opens Discord. Nothing is sent until you paste it.
+            </p>
+          </form>
+        </div>
+
+        <div>
+          <div class="panel reveal" style="margin-bottom:20px">
+            <p class="eyebrow">How it works</p>
+            <div class="steps" style="margin-top:20px">
+              <div class="step">
+                <span class="step-num"></span>
+                <div><h4>Write your idea</h4><p>One clear idea per form. Short and specific works best.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num"></span>
+                <div><h4>Post it in Discord</h4><p>We copy the text for you. Paste it in <strong>#suggestions</strong>.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num"></span>
+                <div><h4>Players vote</h4><p>Ideas with the most votes go into the weekly staff review.</p></div>
+              </div>
+              <div class="step">
+                <span class="step-num"></span>
+                <div><h4>We build it</h4><p>If it is approved, staff reply in your thread with a timeline.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel panel--grad reveal">
+            <h4 style="font-size:1.05rem;margin-bottom:8px">What makes a good suggestion</h4>
+            <ul class="perks" style="margin-bottom:0">
+              <li>It fixes a real problem, not a personal dislike</li>
+              <li>It keeps the server fair for new players</li>
+              <li>It is possible to build with our plugins</li>
+              <li>It does not break the economy</li>
+            </ul>
+            <p style="font-size:0.85rem;color:#a5a6c8;margin:16px 0 0">Bug reports are welcome too. Use the type <strong>Change</strong> and say what broke.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta reveal">
+        <h2>Want to talk it through first?</h2>
+        <p>Open a thread in Discord and tag a staff member. We would rather hear the full idea than read a short form.</p>
+        <div class="cta-actions">
+          <a class="btn btn-discord" href="https://discord.gg/gap5XXab9G" target="_blank" rel="noopener">Open Discord</a>
+          <a class="btn btn-ghost" href="status.html">Check server status</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById("suggestion-form");
+    var done = document.getElementById("suggestion-done");
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var username = form.username.value.trim();
+      var type = form.type.value;
+      var category = form.category.value;
+      var title = form.title.value.trim();
+      var details = form.details.value.trim();
+      var contact = document.getElementById("suggestion-contact").checked;
+
+      if (title.length < 6) {
+        window.Valoria.showToast("Add a title with at least 6 characters.", true);
+        form.title.focus();
+        return;
+      }
+      if (details.length < 20) {
+        window.Valoria.showToast("Add more detail. At least 20 characters.", true);
+        form.details.focus();
+        return;
+      }
+
+      var lines = [
+        "VALORIA SMP — SUGGESTION",
+        "Type: " + type,
+        "Category: " + category,
+        "Title: " + title,
+        "",
+        details,
+        "",
+        "From: " + (username || "anonymous"),
+        "Contact on Discord: " + (contact ? "yes" : "no"),
+        "Sent from the Valoria store site."
+      ];
+      var text = lines.join("\n");
+
+      window.Valoria.copyText(text).then(function () {
+        window.Valoria.showToast("Suggestion copied. Paste it in #suggestions.");
+      }).catch(function () {
+        window.Valoria.showToast("Copy failed. Select your text and copy it manually.", true);
+      });
+
+      done.classList.add("is-visible");
+      done.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.open("https://discord.gg/gap5XXab9G", "_blank", "noopener");
+      form.reset();
+      document.getElementById("suggestion-contact").checked = true;
+    });
+  })();
+</script>
+</body>
+</html>

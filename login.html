@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login — Valoria SMP</title>
+<meta name="description" content="Sign in to the Valoria SMP store to track orders and link your Minecraft account. Account login is coming soon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 20l14 26 14-26' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="login">
+<div id="site-nav"></div>
+
+<main>
+  <section class="section" style="padding-top:56px">
+    <div class="container">
+      <div class="login-wrap">
+        <aside class="login-aside">
+          <span class="badge badge--blue">Valoria account</span>
+          <h2 style="margin-top:18px">One login for the store and the server.</h2>
+          <p>Soon you will sign in with your Minecraft name to see your orders, your rank and your keys in one place.</p>
+          <ul>
+            <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Order history and receipts</li>
+            <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Your rank and perks in one view</li>
+            <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Key balance and delivery status</li>
+            <li><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span> Faster support tickets</li>
+          </ul>
+          <p style="margin-top:26px;font-size:0.83rem;color:#8b8cb0">Until then, all orders are handled by staff in Discord. You never need an account to buy.</p>
+        </aside>
+
+        <div class="login-main">
+          <span class="coming-soon-tag"><span class="dot"></span> Coming Soon</span>
+          <h3>Sign in to Valoria</h3>
+          <p>Account login opens with Season 1. Enter your name to reserve the page — nothing is sent yet.</p>
+
+          <div class="alert alert--info" id="login-alert" role="status">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+            <div><strong>Login is coming soon.</strong>The account system is not connected yet. Join the Discord to hear when it opens.</div>
+          </div>
+
+          <form class="form" id="login-form" novalidate>
+            <div class="field">
+              <label for="login-name">Minecraft username</label>
+              <input class="input" id="login-name" name="username" type="text" maxlength="32" placeholder="Your in-game name" autocomplete="username" required>
+            </div>
+
+            <div class="field">
+              <label for="login-key">Password</label>
+              <input class="input" id="login-key" name="password" type="password" placeholder="Coming soon" disabled>
+              <span class="hint">Passwords are not enabled yet. Use Discord for now.</span>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit">Continue</button>
+
+            <div class="divider">or</div>
+
+            <button class="btn btn-discord btn-block" type="button" disabled>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.3A17 17 0 0015.4 4l-.3.6a12.7 12.7 0 013.7 1.8 12.3 12.3 0 00-10.6 0 12.7 12.7 0 013.7-1.8L11.6 4a17 17 0 00-4.2 1.3C4.6 8.9 3.8 12.5 4.2 16a16.5 16.5 0 005 2.5l.8-1.3a10.6 10.6 0 01-1.7-.8l.4-.3a11.8 11.8 0 0010.1 0l.4.3c-.5.3-1.1.6-1.7.8l.8 1.3a16.5 16.5 0 005-2.5c.4-4.2-.8-7.8-3.7-10.7zM9.5 13.8c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7c.9 0 1.6.8 1.5 1.7 0 1-.6 1.7-1.5 1.7zm5 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7c.9 0 1.6.8 1.5 1.7 0 1-.6 1.7-1.5 1.7z"/></svg></span>
+              Login with Discord · Soon
+            </button>
+          </form>
+
+          <div class="sc-row" style="margin-top:22px">
+            <span style="display:inline-flex;align-items:center;gap:8px"><span class="dot" style="color:#fbbf24"></span> Live login status</span>
+            <strong style="color:#fde68a">Coming Soon</strong>
+          </div>
+
+          <p class="form-note" style="margin-top:18px">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4z"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
+            Your username is only used to show the preview on this page. It is not stored or sent anywhere.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid grid-3">
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v11H4z"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+          <h3>Safe by default</h3>
+          <p>No passwords are collected while login is in preview. Only your Minecraft name is typed here.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
+          <h3>Orders without login</h3>
+          <p>You can buy a rank or a key today. Add it to the cart and finish the order with staff on Discord.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>Launch day switch</h3>
+          <p>When the account system is live, this page turns on and your order history moves here.</p>
+        </article>
+      </div>
+
+      <div class="cta reveal" style="margin-top:40px">
+        <h2>Do not wait for login.</h2>
+        <p>Your cart works now, and staff deliver every order through Discord. Join us and get your rank today.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="ranks.html">Browse ranks</a>
+          <a class="btn btn-ghost" href="https://discord.gg/gap5XXab9G" target="_blank" rel="noopener">Join the Discord</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script>
+  (function () {
+    var form = document.getElementById("login-form");
+    var alertBox = document.getElementById("login-alert");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      alertBox.classList.add("is-visible");
+      window.Valoria.showToast("Login is coming soon. Join Discord for the announcement.", true);
+      alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  })();
+</script>
+</body>
+</html>
