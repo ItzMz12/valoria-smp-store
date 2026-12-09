@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Valoria SMP — shared site script
+   Ryzen SMP — shared site script
    Builds the nav, footer, cart and product cards on every page.
    ========================================================================== */
 
@@ -8,6 +8,8 @@
 
   var CFG = window.VALORIA || {};
   var CART_KEY = "valoria-cart-v1";
+  var THEME_KEY = "ryzen-theme";
+  var CURRENCY = CFG.currency || "";
 
   var ICONS = {
     crown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l4 4 6-7 6 7 4-4-2 12H4L2 7z"/><path d="M5 19h14"/></svg>',
@@ -30,7 +32,64 @@
   }
 
   function money(value) {
-    return "$" + Number(value).toFixed(2);
+    var n = Math.round((Number(value) || 0) * 100) / 100;
+    var text = n % 1 === 0 ? n.toLocaleString("en-US") : n.toFixed(2);
+    return CURRENCY + text;
+  }
+
+  /* ---------------- Theme (blue or purple) ---------------- */
+
+  function currentTheme() {
+    var t = document.documentElement.getAttribute("data-theme");
+    return t === "purple" ? "purple" : "blue";
+  }
+
+  function applyTheme(name) {
+    var theme = name === "purple" ? "purple" : "blue";
+    document.documentElement.setAttribute("data-theme", theme);
+    try { localStorage.setItem(THEME_KEY, theme); } catch (err) { /* storage off */ }
+    var buttons = document.querySelectorAll("[data-theme-set]");
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-checked", String(buttons[i].getAttribute("data-theme-set") === theme));
+    }
+  }
+
+  function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (err) { saved = null; }
+    applyTheme(saved || currentTheme());
+
+    var toggle = document.getElementById("theme-toggle");
+    var menu = document.getElementById("theme-menu");
+    if (!toggle || !menu) return;
+
+    toggle.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    menu.addEventListener("click", function (e) {
+      var choice = e.target.closest("[data-theme-set]");
+      if (!choice) return;
+      applyTheme(choice.getAttribute("data-theme-set"));
+      menu.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      showToast("Theme changed to " + (choice.getAttribute("data-theme-set") === "purple" ? "purple" : "blue") + " gradient.");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest(".theme-switch")) {
+        menu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        menu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
 
   function findProduct(id) {
@@ -112,10 +171,25 @@
 
   var NAV_LINKS = [
     { key: "home", label: "Home", href: "index.html" },
-    { key: "concept", label: "Concept", href: "concept.html" },
+    { key: "concept", label: "Plasma", href: "concept.html" },
+    { key: "altar", label: "Altar", href: "altar.html" },
     { key: "ranks", label: "Ranks", href: "ranks.html" },
     { key: "suggestions", label: "Suggestions", href: "suggestions.html" }
   ];
+
+  function themeSwitch() {
+    var theme = currentTheme();
+    return '<div class="theme-switch">' +
+      '<button class="theme-btn" type="button" id="theme-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Change the site colours">' +
+        '<span class="theme-dots" aria-hidden="true"><i></i><i></i></span>' +
+        '<span class="label">Theme</span>' +
+      "</button>" +
+      '<div class="theme-menu" id="theme-menu" role="menu" aria-label="Theme colours">' +
+        '<button type="button" role="menuitemradio" data-theme-set="blue" aria-checked="' + (theme === "blue") + '"><span class="swatch swatch--blue" aria-hidden="true"></span>Blue gradient</button>' +
+        '<button type="button" role="menuitemradio" data-theme-set="purple" aria-checked="' + (theme === "purple") + '"><span class="swatch swatch--purple" aria-hidden="true"></span>Purple gradient</button>' +
+      "</div>" +
+    "</div>";
+  }
 
   /* ---------------- Account (saved on this device) ---------------- */
 
@@ -155,12 +229,13 @@
     mount.innerHTML =
       '<header class="nav">' +
         '<div class="container nav-inner">' +
-          '<a class="brand" href="index.html" aria-label="Valoria SMP home">' +
-            '<span class="brand-mark">V</span>' +
-            '<span class="brand-text"><span class="brand-name">VALORIA</span><span class="brand-sub">Survival SMP</span></span>' +
+          '<a class="brand" href="index.html" aria-label="Ryzen SMP home">' +
+            '<span class="brand-mark">R</span>' +
+            '<span class="brand-text"><span class="brand-name">RYZEN</span><span class="brand-sub">Survival SMP</span></span>' +
           "</a>" +
           '<nav class="nav-links" id="nav-links" aria-label="Main">' + links + "</nav>" +
           '<div class="nav-actions">' +
+            themeSwitch() +
             accountLink() +
             '<button class="cart-btn" type="button" data-cart-open aria-label="Open cart">' +
               ICONS.cart +
@@ -197,10 +272,10 @@
           '<div class="footer-grid">' +
             "<div>" +
               '<a class="brand" href="index.html">' +
-                '<span class="brand-mark">V</span>' +
-                '<span class="brand-text"><span class="brand-name">VALORIA</span><span class="brand-sub">Survival SMP</span></span>' +
+                '<span class="brand-mark">R</span>' +
+                '<span class="brand-text"><span class="brand-name">RYZEN</span><span class="brand-sub">Survival SMP</span></span>' +
               "</a>" +
-              '<p style="margin-top:16px">A survival server built on Plasma SMP: 12 Plasmas, two slots and fair play for every player.</p>' +
+              '<p style="margin-top:16px">A survival server with two concepts: Plasma SMP powers and Altar SMP custom gear. Fair play for every player.</p>' +
               '<a class="btn btn-discord btn-sm" style="margin-top:6px" href="' + CFG.discord + '" target="_blank" rel="noopener">' +
                 ICONS.discord + " Join our Discord</a>" +
             "</div>" +
@@ -211,6 +286,7 @@
             "</ul></div>" +
             '<div><h4>Server</h4><ul>' +
               '<li><a href="concept.html">Plasma concept</a></li>' +
+              '<li><a href="altar.html">Altar concept</a></li>' +
               '<li><a href="suggestions.html">Suggestions</a></li>' +
               '<li><a href="index.html#features">Features</a></li>' +
               '<li><a href="index.html#join">How to join</a></li>' +
@@ -222,7 +298,7 @@
             "</ul></div>" +
           "</div>" +
           '<div class="footer-bottom">' +
-            "<span>© " + new Date().getFullYear() + " " + (CFG.name || "Valoria SMP") + ". Not affiliated with Mojang or Microsoft.</span>" +
+            "<span>© " + new Date().getFullYear() + " " + (CFG.name || "Ryzen SMP") + ". Not affiliated with Mojang or Microsoft.</span>" +
             '<span class="legal"><a href="login.html">Login</a><a href="suggestions.html">Contact</a></span>' +
           "</div>" +
         "</div>" +
@@ -279,7 +355,7 @@
         '<div class="cart-item">' +
           '<div class="cart-item-icon">' + (ICONS[p.icon] || ICONS.star) + "</div>" +
           '<div><div class="cart-item-name">' + p.name + "</div>" +
-            '<div class="cart-item-meta">Rank · ' + money(p.price) + " each</div></div>" +
+            '<div class="cart-item-meta">Rank · ' + money(p.price) + " · OneTime Purchase</div></div>" +
           '<div class="cart-item-ctrl">' +
             '<div class="qty">' +
               '<button type="button" data-dec="' + p.id + '" aria-label="Decrease quantity">−</button>' +
@@ -348,12 +424,12 @@
     });
 
     var order =
-      "VALORIA SMP — NEW STORE ORDER\n" +
+      "RYZEN SMP — NEW STORE ORDER\n" +
       "Minecraft username: " + mcName + "\n\n" +
       lines.join("\n") + "\n\n" +
       "Total: " + money(cartTotal()) + "\n" +
       "Payment: to be confirmed by staff\n" +
-      "Sent from the Valoria store site.";
+      "Sent from the Ryzen store site.";
 
     writePendingOrder(order);
     copyText(order).then(function () {
@@ -399,7 +475,7 @@
 
   function cardHTML(p) {
     var price = '<div class="price">' + money(p.price) +
-      '<small>one-time payment</small></div>';
+      '<small>OneTime Purchase</small></div>';
     return (
       '<article class="product reveal' + (p.featured ? " product--featured" : "") + '">' +
         '<div class="product-top">' +
@@ -531,6 +607,7 @@
 
     renderNav();
     renderFooter();
+    initTheme();
     renderCartDrawer();
     renderCart();
     renderProducts("ranks-grid");
@@ -557,6 +634,8 @@
     refreshNav: refreshAccount,
     signIn: signIn,
     signOut: signOut,
+    setTheme: applyTheme,
+    getTheme: currentTheme,
     cartSummary: function () { return { count: cartCount(), total: cartTotal() }; }
   };
 })();
