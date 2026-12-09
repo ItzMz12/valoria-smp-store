@@ -1,13 +1,14 @@
-# Valoria SMP — Store
+# Ryzen SMP — Store
 
-Website for the Valoria SMP Minecraft server. Static HTML, CSS and JavaScript. No build step and no database.
+Website for the Ryzen SMP Minecraft server. Static HTML, CSS and JavaScript. No build step and no database.
 
 ## Pages
 
 | File | Page |
 | --- | --- |
-| `index.html` | Homepage: short server introduction, features, how to join |
+| `index.html` | Homepage: short server introduction, features, two concepts, how to join |
 | `concept.html` | Plasma SMP guide: the 12 Plasmas, commands, Mythic items |
+| `altar.html` | Altar SMP concept: custom weapons, legendary items, abilities, PvP, progression |
 | `ranks.html` | Ranks with cart checkout through Discord |
 | `suggestions.html` | Suggestion form: prepares a message and opens Discord |
 | `login.html` | Sign in with a Minecraft name, saved in the browser |
@@ -18,18 +19,20 @@ Open `assets/js/data.js`. All settings live there:
 
 ```js
 window.VALORIA = {
-  name: "Valoria SMP",
+  name: "Ryzen SMP",
   season: "Season 1",
-  ip: "",                                        // put the server IP here when it is public
+  ip: "sg.valoriasmp.fun",                       // server address shown on the site
+  currency: "",                                  // symbol before prices, e.g. "$" or "₹"
   discord: "https://discord.gg/gap5XXab9G",      // invite link
   ranks: [ ... ]
 };
 ```
 
-- **Server IP:** set `ip` to a value such as `"play.valoria.net"`. Every "Coming Soon" IP label changes to the real address.
+- **Server IP:** set `ip`. The address appears in the hero box, the server card and the join steps, and the Copy IP button uses it.
 - **Prices and perks:** edit the `ranks` list. Each rank needs `id`, `name`, `price`, `tagline`, `icon` and `perks`.
+- **Currency:** set `currency` to a symbol. Leave `""` to show plain numbers.
 - **Discord link:** change `discord` once and every button updates.
-- **Colors:** edit the CSS variables at the top of `assets/css/style.css`.
+- **Colors:** the site has two colour options, blue gradient and purple gradient. The Theme button in the navigation switches them and saves the choice in the browser. Edit the gradients in `assets/css/minecraft.css`. The Minecraft look (block grid, pixel headings, blocky panels) also lives in that file.
 
 ## How checkout works
 
@@ -55,9 +58,9 @@ Then open `http://localhost:3000`.
 ```bash
 git init
 git add .
-git commit -m "Initial Valoria SMP store"
+git commit -m "Initial Ryzen SMP store"
 git branch -M main
-git remote add origin https://github.com/YOUR-NAME/valoria-store.git
+git remote add origin https://github.com/YOUR-NAME/ryzen-smp-store.git
 git push -u origin main
 ```
 
@@ -68,7 +71,7 @@ Create the empty repository on github.com first. Do not add a README there, beca
 1. Push the code to GitHub.
 2. Open the repository, then **Settings → Pages**.
 3. Set **Source** to "Deploy from a branch", branch `main`, folder `/ (root)`.
-4. Save. The site goes live at `https://YOUR-NAME.github.io/valoria-store/`.
+4. Save. The site goes live at `https://YOUR-NAME.github.io/ryzen-smp-store/`.
 
 ## Notes
 
