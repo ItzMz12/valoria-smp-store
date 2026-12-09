@@ -15,24 +15,14 @@
     sword: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5L21 3l-.5 6.5L9 21l-3-3L17.5 6.5"/><path d="M5 19l-2 2"/><path d="M13 8l3 3"/></svg>',
     castle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l3-2 3 2 3-3 3 3 3-2 3 2v12"/><path d="M3 21h18"/><path d="M9 21v-6h6v6"/></svg>',
     key: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9"/><path d="M17 17l2-2"/><path d="M20 20l2-2"/></svg>',
-    vote: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M9 14l2 2 4-4"/></svg>',
     gem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9l4-6z"/><path d="M2 9h20"/><path d="M9 3l3 18 3-18"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.3.9-4.5 4.4 1.1 6.1L12 17l-5.6 3 1.1-6.1L3 9.5l6.3-.9L12 3z"/></svg>',
-    gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7S10.5 3 8 3a2.5 2.5 0 000 5"/><path d="M12 7s1.5-4 4-4a2.5 2.5 0 010 5"/></svg>',
-    users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.9"/><path d="M16 3.1a4 4 0 010 7.8"/></svg>',
-    globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 010 18"/><path d="M12 3a15 15 0 000 18"/></svg>',
-    bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
-    leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4C9 3 4 8 4 15a5 5 0 005 5c7 0 12-5 11-16z"/><path d="M4 20c2-6 6-9 11-11"/></svg>',
-    chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.5 7.2L4 21l1.8-5.5A8 8 0 1121 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>',
     cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12h11L21 7H6"/></svg>',
     discord: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.6 5.3A17 17 0 0015.4 4l-.3.6a12.7 12.7 0 013.7 1.8 12.3 12.3 0 00-10.6 0 12.7 12.7 0 013.7-1.8L11.6 4a17 17 0 00-4.2 1.3C4.6 8.9 3.8 12.5 4.2 16a16.5 16.5 0 005 2.5l.8-1.3a10.6 10.6 0 01-1.7-.8l.4-.3a11.8 11.8 0 0010.1 0l.4.3c-.5.3-1.1.6-1.7.8l.8 1.3a16.5 16.5 0 005-2.5c.4-4.2-.8-7.8-3.7-10.7zM9.5 13.8c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7c.9 0 1.6.8 1.5 1.7 0 1-.6 1.7-1.5 1.7zm5 0c-.8 0-1.5-.8-1.5-1.7s.7-1.7 1.5-1.7c.9 0 1.6.8 1.5 1.7 0 1-.6 1.7-1.5 1.7z"/></svg>',
     check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>',
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
-    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
-    server: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>',
-    copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 012-2h10"/></svg>',
-    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>'
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>'
   };
 
   function icon(name, cls) {
@@ -43,13 +33,8 @@
     return "$" + Number(value).toFixed(2);
   }
 
-  function allProducts() {
-    return (CFG.ranks || []).map(function (p) { p.kind = "rank"; return p; })
-      .concat((CFG.keys || []).map(function (p) { p.kind = "key"; return p; }));
-  }
-
   function findProduct(id) {
-    var list = allProducts();
+    var list = CFG.ranks || [];
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
   }
@@ -127,11 +112,37 @@
 
   var NAV_LINKS = [
     { key: "home", label: "Home", href: "index.html" },
+    { key: "concept", label: "Concept", href: "concept.html" },
     { key: "ranks", label: "Ranks", href: "ranks.html" },
-    { key: "keys", label: "Keys", href: "keys.html" },
-    { key: "status", label: "Server Status", href: "status.html" },
     { key: "suggestions", label: "Suggestions", href: "suggestions.html" }
   ];
+
+  /* ---------------- Account (saved on this device) ---------------- */
+
+  var USER_KEY = "valoria-user-v1";
+
+  function readUser() {
+    try {
+      var raw = localStorage.getItem(USER_KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      if (!data || !data.name) return null;
+      return data;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function signIn(name) {
+    var clean = String(name || "").trim();
+    if (!/^[A-Za-z0-9_]{3,16}$/.test(clean)) return null;
+    var user = { name: clean, since: new Date().toISOString() };
+    try { localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch (err) { /* storage off */ }
+    return user;
+  }
+
+  function signOut() {
+    try { localStorage.removeItem(USER_KEY); } catch (err) { /* storage off */ }
+  }
 
   function renderNav() {
     var mount = document.getElementById("site-nav");
@@ -150,7 +161,7 @@
           "</a>" +
           '<nav class="nav-links" id="nav-links" aria-label="Main">' + links + "</nav>" +
           '<div class="nav-actions">' +
-            '<a class="btn btn-ghost btn-sm" href="login.html">Login</a>' +
+            accountLink() +
             '<button class="cart-btn" type="button" data-cart-open aria-label="Open cart">' +
               ICONS.cart +
               '<span class="label">Cart</span>' +
@@ -160,6 +171,21 @@
           "</div>" +
         "</div>" +
       "</header>";
+  }
+
+  function accountLink() {
+    var user = readUser();
+    var label = user ? user.name : "Login";
+    return '<a class="btn btn-ghost btn-sm nav-account' + (user ? " is-signed" : "") + '" href="login.html">' +
+      (user ? '<span class="dot"></span>' : "") + label + "</a>";
+  }
+
+  function refreshAccount() {
+    var link = document.querySelector(".nav-account");
+    if (!link) return;
+    var temp = document.createElement("div");
+    temp.innerHTML = accountLink();
+    link.replaceWith(temp.firstChild);
   }
 
   function renderFooter() {
@@ -174,26 +200,25 @@
                 '<span class="brand-mark">V</span>' +
                 '<span class="brand-text"><span class="brand-name">VALORIA</span><span class="brand-sub">Survival SMP</span></span>' +
               "</a>" +
-              '<p style="margin-top:16px">A community survival server built on fair play, custom content and events that never stop.</p>' +
+              '<p style="margin-top:16px">A survival server built on Plasma SMP: 12 Plasmas, two slots and fair play for every player.</p>' +
               '<a class="btn btn-discord btn-sm" style="margin-top:6px" href="' + CFG.discord + '" target="_blank" rel="noopener">' +
                 ICONS.discord + " Join our Discord</a>" +
             "</div>" +
             '<div><h4>Store</h4><ul>' +
               '<li><a href="ranks.html">Ranks</a></li>' +
-              '<li><a href="keys.html">Keys</a></li>' +
               '<li><a href="#" data-cart-open>Your cart</a></li>' +
               '<li><a href="login.html">Account login</a></li>' +
             "</ul></div>" +
             '<div><h4>Server</h4><ul>' +
-              '<li><a href="status.html">Server status</a></li>' +
+              '<li><a href="concept.html">Plasma concept</a></li>' +
               '<li><a href="suggestions.html">Suggestions</a></li>' +
               '<li><a href="index.html#features">Features</a></li>' +
               '<li><a href="index.html#join">How to join</a></li>' +
             "</ul></div>" +
             '<div><h4>Community</h4><ul>' +
               '<li><a href="' + CFG.discord + '" target="_blank" rel="noopener">Discord</a></li>' +
+              '<li><a href="concept.html#commands">Commands</a></li>' +
               '<li><a href="suggestions.html">Report a bug</a></li>' +
-              '<li><a href="status.html">Maintenance</a></li>' +
             "</ul></div>" +
           "</div>" +
           '<div class="footer-bottom">' +
@@ -241,7 +266,7 @@
       body.innerHTML =
         '<div class="cart-empty">' + ICONS.cart +
           "<h3>Your cart is empty</h3>" +
-          "<p>Add a rank or a key to start your order.</p>" +
+          "<p>Add a rank to start your order.</p>" +
           '<a class="btn btn-ghost btn-sm" href="ranks.html">Browse ranks</a>' +
         "</div>";
       foot.innerHTML = "";
@@ -254,7 +279,7 @@
         '<div class="cart-item">' +
           '<div class="cart-item-icon">' + (ICONS[p.icon] || ICONS.star) + "</div>" +
           '<div><div class="cart-item-name">' + p.name + "</div>" +
-            '<div class="cart-item-meta">' + (p.kind === "rank" ? "Rank" : "Key") + " · " + money(p.price) + " each</div></div>" +
+            '<div class="cart-item-meta">Rank · ' + money(p.price) + " each</div></div>" +
           '<div class="cart-item-ctrl">' +
             '<div class="qty">' +
               '<button type="button" data-dec="' + p.id + '" aria-label="Decrease quantity">−</button>' +
@@ -268,10 +293,11 @@
       );
     }).join("");
 
-    var nameVal = (initials || "").replace(/"/g, "&quot;");
+    var account = readUser();
+    var nameVal = (initials || (account ? account.name : "")).replace(/"/g, "&quot;");
     foot.innerHTML =
       '<div class="cart-total"><span>Total</span><strong>' + money(cartTotal()) + "</strong></div>" +
-      '<p class="hint">Checkout is handled on Discord. We copy your order and open our server so staff can deliver your items.</p>' +
+      '<p class="hint">Checkout is handled on Discord. We copy your order and open our server so staff can deliver your rank.</p>' +
       '<div class="field"><label for="mc-name">Minecraft username</label>' +
         '<input class="input" id="mc-name" type="text" maxlength="32" placeholder="Your in-game name" value="' + nameVal + '" autocomplete="username"></div>' +
       '<button class="btn btn-primary btn-block" type="button" id="checkout-btn">' + ICONS.discord + " Checkout on Discord</button>";
@@ -371,11 +397,9 @@
 
   /* ---------------- Product rendering ---------------- */
 
-  function cardHTML(p, kind) {
-    var unit = (kind || p.kind) === "rank" ? "one-time payment" : "instant delivery";
+  function cardHTML(p) {
     var price = '<div class="price">' + money(p.price) +
-      (p.was ? '<span class="was">' + money(p.was) + "</span>" : "") +
-      "<small>" + unit + "</small></div>";
+      '<small>one-time payment</small></div>';
     return (
       '<article class="product reveal' + (p.featured ? " product--featured" : "") + '">' +
         '<div class="product-top">' +
@@ -394,11 +418,10 @@
     );
   }
 
-  function renderProducts(kind, targetId) {
+  function renderProducts(targetId) {
     var target = document.getElementById(targetId);
     if (!target) return;
-    var list = kind === "rank" ? CFG.ranks : CFG.keys;
-    target.innerHTML = (list || []).map(function (p) { return cardHTML(p, kind); }).join("");
+    target.innerHTML = (CFG.ranks || []).map(cardHTML).join("");
   }
 
   /* ---------------- Page helpers ---------------- */
@@ -510,8 +533,7 @@
     renderFooter();
     renderCartDrawer();
     renderCart();
-    renderProducts("rank", "ranks-grid");
-    renderProducts("key", "keys-grid");
+    renderProducts("ranks-grid");
     initIp();
     initNavToggle();
     initReveal();
@@ -530,6 +552,11 @@
     showToast: showToast,
     copyText: copyText,
     money: money,
-    icons: ICONS
+    icons: ICONS,
+    getUser: readUser,
+    refreshNav: refreshAccount,
+    signIn: signIn,
+    signOut: signOut,
+    cartSummary: function () { return { count: cartCount(), total: cartTotal() }; }
   };
 })();
