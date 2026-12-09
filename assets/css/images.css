@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Ryzen SMP — pictures and staff editor extras
+   Loaded on the pages that can show uploaded pictures: home, ranks, admin.
+   ========================================================================== */
+
+/* ---------- Product picture (rank or item, set in the editor) ---------- */
+
+.product-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: rgba(10, 9, 25, 0.6);
+}
+
+.product-top--img .product-flag { z-index: 1; }
+
+/* ---------- Home page banner ---------- */
+
+.site-banner {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 2px solid var(--line-strong);
+}
+
+[data-img-wrap][hidden] { display: none !important; }
+
+/* ---------- Staff password gate ---------- */
+
+.gate-panel { max-width: 620px; }
+
+#staff-area[hidden],
+#gate-panel[hidden],
+#no-items-hint[hidden] { display: none !important; }
+
+/* ---------- Picture fields in the editor ---------- */
+
+.img-field { margin-bottom: 4px; }
+
+.img-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.img-thumb {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  border: 2px dashed var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-size: 0.78rem;
+  overflow: hidden;
+}
+
+.img-thumb.has-img { border-style: solid; padding: 0; }
+
+.img-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.img-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+.upload-btn { position: relative; cursor: pointer; margin: 0; }
+
+.img-field .mini-btn { padding: 8px 12px; }
+
+@media (max-width: 620px) {
+  .img-thumb { width: 80px; height: 80px; }
+}
