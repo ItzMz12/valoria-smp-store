@@ -93,9 +93,19 @@
   }
 
   function findProduct(id) {
-    var list = CFG.ranks || [];
+    var list = (CFG.ranks || []).concat(CFG.items || []);
     for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
     return null;
+  }
+
+  function isItem(product) {
+    return !!(CFG.items || []).some(function (i) { return product && i.id === product.id; });
+  }
+
+  function attr(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   /* ---------------- Cart store ---------------- */
@@ -355,7 +365,7 @@
         '<div class="cart-item">' +
           '<div class="cart-item-icon">' + (ICONS[p.icon] || ICONS.star) + "</div>" +
           '<div><div class="cart-item-name">' + p.name + "</div>" +
-            '<div class="cart-item-meta">Rank · ' + money(p.price) + " · OneTime Purchase</div></div>" +
+            '<div class="cart-item-meta">' + (isItem(p) ? "Item" : "Rank") + " · " + money(p.price) + " · OneTime Purchase</div></div>" +
           '<div class="cart-item-ctrl">' +
             '<div class="qty">' +
               '<button type="button" data-dec="' + p.id + '" aria-label="Decrease quantity">−</button>' +
@@ -476,11 +486,14 @@
   function cardHTML(p) {
     var price = '<div class="price">' + money(p.price) +
       '<small>OneTime Purchase</small></div>';
+    var art = p.img
+      ? '<img class="product-img" src="' + attr(p.img) + '" alt="' + attr(p.name) + '" loading="lazy">'
+      : '<div class="product-icon">' + (ICONS[p.icon] || ICONS.star) + "</div>";
     return (
       '<article class="product reveal' + (p.featured ? " product--featured" : "") + '">' +
-        '<div class="product-top">' +
+        '<div class="product-top' + (p.img ? " product-top--img" : "") + '">' +
           (p.flag ? '<span class="product-flag">' + p.flag + "</span>" : "") +
-          '<div class="product-icon">' + (ICONS[p.icon] || ICONS.star) + "</div>" +
+          art +
           "<h3>" + p.name + "</h3>" +
           '<p class="tagline">' + p.tagline + "</p>" +
         "</div>" +
@@ -500,6 +513,15 @@
     target.innerHTML = (CFG.ranks || []).map(cardHTML).join("");
   }
 
+  function renderItems() {
+    var target = document.getElementById("items-grid");
+    if (!target) return;
+    var list = CFG.items || [];
+    target.innerHTML = list.map(cardHTML).join("");
+    var section = document.getElementById("items-section");
+    if (section) section.style.display = list.length ? "" : "none";
+  }
+
   /* ---------------- Page helpers ---------------- */
 
   function applyText() {
@@ -508,6 +530,19 @@
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute("data-text");
       if (text[key]) nodes[i].textContent = text[key];
+    }
+
+    var wraps = document.querySelectorAll("[data-img-wrap]");
+    for (var w = 0; w < wraps.length; w++) wraps[w].hidden = true;
+
+    var imgs = document.querySelectorAll("[data-img]");
+    for (var m = 0; m < imgs.length; m++) {
+      var imgKey = imgs[m].getAttribute("data-img");
+      var src = text[imgKey];
+      if (!src) continue;
+      imgs[m].setAttribute("src", src);
+      var wrap = imgs[m].closest("[data-img-wrap]");
+      if (wrap) wrap.hidden = false;
     }
 
     var mins = document.querySelectorAll("[data-rank-min]");
@@ -628,6 +663,7 @@
     renderCartDrawer();
     renderCart();
     renderProducts("ranks-grid");
+    renderItems();
     initIp();
     applyText();
     initNavToggle();
