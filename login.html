@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login — Valoria SMP</title>
-<meta name="description" content="Sign in to the Valoria SMP store with your Minecraft name to see your cart, your rank and your last order.">
+<title>Login — Ryzen SMP</title>
+<meta name="description" content="Sign in to the Ryzen SMP store with your Minecraft name to see your cart, your rank and your last order.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 20l14 26 14-26' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/minecraft.css">
+<script>try{var t=localStorage.getItem("ryzen-theme");if(t==="blue"||t==="purple")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 </head>
 <body data-page="login">
 <div id="site-nav"></div>
@@ -20,7 +22,7 @@
     <div class="container">
       <div class="login-wrap">
         <aside class="login-aside">
-          <span class="badge badge--blue">Valoria account</span>
+          <span class="badge badge--blue">Ryzen account</span>
           <h2 style="margin-top:18px">One name for the store and the server.</h2>
           <p>Sign in with your Minecraft name to keep your cart, your last order and your rank in one place.</p>
           <ul>
@@ -36,7 +38,7 @@
           <!-- Signed out -->
           <div id="login-signed-out">
             <span class="coming-soon-tag"><span class="dot"></span> Quick sign in</span>
-            <h3>Sign in to Valoria</h3>
+            <h3>Sign in to Ryzen</h3>
             <p>Type your Minecraft name. It is checked and saved on this device only.</p>
 
             <div class="alert alert--warn" id="login-error" role="alert">
@@ -71,7 +73,7 @@
           <div id="login-signed-in" hidden>
             <span class="coming-soon-tag" style="background:rgba(52,211,153,0.1);border-color:rgba(52,211,153,0.35);color:#a7f3d0"><span class="dot"></span> Signed in</span>
             <div class="account-head">
-              <span class="avatar" id="account-avatar">V</span>
+              <span class="avatar" id="account-avatar">R</span>
               <div>
                 <h3 id="account-name" style="margin:0">Player</h3>
                 <p style="margin:2px 0 0;font-size:0.86rem;color:#a5a6c8">Minecraft account · this device</p>
@@ -80,7 +82,7 @@
 
             <div class="sc-body" style="margin-top:22px">
               <div class="sc-row"><span>Cart</span><strong id="account-cart">0 items</strong></div>
-              <div class="sc-row"><span>Order total</span><strong id="account-total">$0.00</strong></div>
+              <div class="sc-row"><span>Order total</span><strong id="account-total">0</strong></div>
               <div class="sc-row"><span>Rank</span><strong style="color:#fde68a">Delivered on Discord</strong></div>
             </div>
 
@@ -135,61 +137,70 @@
 <script src="assets/js/site.js"></script>
 <script>
   (function () {
-    var out = document.getElementById("login-signed-out");
-    var inn = document.getElementById("login-signed-in");
-    var form = document.getElementById("login-form");
-    var errorBox = document.getElementById("login-error");
-    var api = window.Valoria;
+    function start() {
+      var api = window.Valoria;
+      if (!api) { setTimeout(start, 60); return; }
+      var out = document.getElementById("login-signed-out");
+      var inn = document.getElementById("login-signed-in");
+      var form = document.getElementById("login-form");
+      var errorBox = document.getElementById("login-error");
 
-    function showSignedIn(user) {
-      out.hidden = true;
-      inn.hidden = false;
-      document.getElementById("account-name").textContent = user.name;
-      document.getElementById("account-avatar").textContent = user.name.charAt(0).toUpperCase();
+      function showSignedIn(user) {
+        out.hidden = true;
+        inn.hidden = false;
+        document.getElementById("account-name").textContent = user.name;
+        document.getElementById("account-avatar").textContent = user.name.charAt(0).toUpperCase();
 
-      var summary = api.cartSummary();
-      document.getElementById("account-cart").textContent =
-        summary.count + (summary.count === 1 ? " item" : " items");
-      document.getElementById("account-total").textContent = api.money(summary.total);
+        var summary = api.cartSummary();
+        document.getElementById("account-cart").textContent =
+          summary.count + (summary.count === 1 ? " item" : " items");
+        document.getElementById("account-total").textContent = api.money(summary.total);
 
-      var order = "";
-      try { order = localStorage.getItem("valoria-last-order") || ""; } catch (err) { order = ""; }
-      document.getElementById("account-order").textContent =
-        order || "No order yet. Add a rank and check out.";
+        var order = "";
+        try { order = localStorage.getItem("valoria-last-order") || ""; } catch (err) { order = ""; }
+        document.getElementById("account-order").textContent =
+          order || "No order yet. Add a rank and check out.";
+      }
+
+      var user = api.getUser();
+      if (user) showSignedIn(user);
+
+      if (form) {
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = form.username.value.trim();
+          var saved = api.signIn(name);
+          if (!saved) {
+            errorBox.classList.add("is-visible");
+            form.username.focus();
+            return;
+          }
+          errorBox.classList.remove("is-visible");
+          api.showToast("Signed in as " + saved.name + ".");
+          api.refreshNav();
+          showSignedIn(saved);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
+
+      var signOutBtn = document.getElementById("sign-out");
+      if (signOutBtn) {
+        signOutBtn.addEventListener("click", function () {
+          api.signOut();
+          api.refreshNav();
+          inn.hidden = true;
+          out.hidden = false;
+          if (form) form.reset();
+          api.showToast("You are signed out.");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      }
     }
 
-    var user = api.getUser();
-    if (user) showSignedIn(user);
-
-    if (form) {
-      form.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var name = form.username.value.trim();
-        var saved = api.signIn(name);
-        if (!saved) {
-          errorBox.classList.add("is-visible");
-          form.username.focus();
-          return;
-        }
-        errorBox.classList.remove("is-visible");
-        api.showToast("Signed in as " + saved.name + ".");
-        api.refreshNav();
-        showSignedIn(saved);
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
-    }
-
-    var signOutBtn = document.getElementById("sign-out");
-    if (signOutBtn) {
-      signOutBtn.addEventListener("click", function () {
-        api.signOut();
-        api.refreshNav();
-        inn.hidden = true;
-        out.hidden = false;
-        if (form) form.reset();
-        api.showToast("You are signed out.");
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", start);
+    } else {
+      setTimeout(start, 0);
     }
   })();
 </script>
