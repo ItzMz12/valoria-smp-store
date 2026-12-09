@@ -6,12 +6,11 @@ Website for the Valoria SMP Minecraft server. Static HTML, CSS and JavaScript. N
 
 | File | Page |
 | --- | --- |
-| `index.html` | Homepage: server information, features, how to join |
+| `index.html` | Homepage: short server introduction, features, how to join |
+| `concept.html` | Plasma SMP guide: the 12 Plasmas, commands, Mythic items |
 | `ranks.html` | Ranks with cart checkout through Discord |
-| `keys.html` | Crate keys and bundles with cart checkout through Discord |
 | `suggestions.html` | Suggestion form: prepares a message and opens Discord |
-| `status.html` | Live server status (Minecraft server-list API) |
-| `login.html` | Login interface, marked Coming Soon |
+| `login.html` | Sign in with a Minecraft name, saved in the browser |
 
 ## Edit the site
 
@@ -23,19 +22,18 @@ window.VALORIA = {
   season: "Season 1",
   ip: "",                                        // put the server IP here when it is public
   discord: "https://discord.gg/gap5XXab9G",      // invite link
-  ranks: [ ... ],
-  keys: [ ... ]
+  ranks: [ ... ]
 };
 ```
 
-- **Server IP:** set `ip` to a value such as `"play.valoria.net"`. Every "Coming Soon" IP label changes to the real address, and the status page starts live checks.
-- **Prices and perks:** edit the `ranks` and `keys` lists. Each product needs `id`, `name`, `price`, `tagline`, `icon` and `perks`.
+- **Server IP:** set `ip` to a value such as `"play.valoria.net"`. Every "Coming Soon" IP label changes to the real address.
+- **Prices and perks:** edit the `ranks` list. Each rank needs `id`, `name`, `price`, `tagline`, `icon` and `perks`.
 - **Discord link:** change `discord` once and every button updates.
 - **Colors:** edit the CSS variables at the top of `assets/css/style.css`.
 
 ## How checkout works
 
-1. A visitor adds a rank or key to the cart.
+1. A visitor adds a rank to the cart.
 2. In the cart they type their Minecraft username.
 3. "Checkout on Discord" copies the full order to the clipboard and opens the Discord invite.
 4. The visitor pastes the order in a store ticket and staff complete the payment and delivery.
@@ -76,5 +74,5 @@ Create the empty repository on github.com first. Do not add a README there, beca
 
 - Fonts load from Google Fonts. Without internet the site falls back to system fonts.
 - The cart is stored in the browser with `localStorage`, so it survives a page reload.
-- The status page uses `https://api.mcsrvstat.us/3/<ip>`. It only runs when the IP is set.
+- Login saves only the Minecraft name, in `localStorage`. There is no account server and no password.
 - Not affiliated with Mojang or Microsoft.

@@ -1,4 +1,4 @@
-/* Valoria SMP — page styles: forms, status, login, cart, footer, responsive */
+/* Valoria SMP — page styles: forms, concept, login, cart, footer, responsive */
 
 /* ---------- Forms ---------- */
 
@@ -90,59 +90,6 @@
 .alert--success { background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.4); color: #d1fae5; }
 .alert--warn { background: rgba(251, 191, 36, 0.09); border-color: rgba(251, 191, 36, 0.35); color: #fef3c7; }
 .alert strong { display: block; margin-bottom: 2px; }
-
-/* ---------- Status page ---------- */
-
-.status-hero {
-  border-radius: 22px;
-  border: 1px solid var(--line-strong);
-  background:
-    radial-gradient(500px 240px at 12% 0%, rgba(59, 130, 246, 0.22), transparent 70%),
-    radial-gradient(500px 260px at 90% 10%, rgba(168, 85, 247, 0.2), transparent 70%),
-    rgba(15, 13, 33, 0.85);
-  padding: 32px;
-  box-shadow: var(--shadow);
-}
-
-.status-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-
-.status-big { display: flex; align-items: center; gap: 16px; }
-.status-orb {
-  width: 58px;
-  height: 58px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--line-strong);
-  color: var(--amber);
-}
-.status-orb svg { width: 26px; height: 26px; }
-.status-big h2 { margin: 0 0 2px; font-size: 1.6rem; }
-.status-big p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-
-.status-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
-
-.metric {
-  padding: 16px;
-  border-radius: 13px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-}
-.metric > span { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
-.metric strong { font-family: var(--font-head); font-size: 1.1rem; font-weight: 600; }
-
-.timeline { display: grid; gap: 0; margin-top: 8px; }
-
-.tl-row { display: grid; grid-template-columns: 150px 1fr 90px; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.tl-row:last-child { border-bottom: 0; }
-.tl-row > span:first-child { font-size: 0.85rem; color: var(--muted); }
-.tl-row > span:last-child { text-align: right; font-size: 0.78rem; color: var(--faint); }
-
-.bars { display: flex; gap: 3px; height: 28px; align-items: stretch; }
-.bars i { flex: 1; border-radius: 3px; background: rgba(52, 211, 153, 0.55); }
-.bars i.warn { background: rgba(251, 191, 36, 0.6); }
-.bars i.empty { background: rgba(255, 255, 255, 0.06); }
 
 /* ---------- Login page ---------- */
 
@@ -415,6 +362,126 @@ body.no-scroll { overflow: hidden; }
   .status-big h2 { font-size: 1.3rem; }
   .product-foot { flex-direction: column; align-items: stretch; gap: 14px; }
   .product-foot .btn { width: 100%; }
+}
+
+/* ---------- Concept page ---------- */
+
+.plasma-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+.plasma {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(27, 23, 58, 0.78), rgba(11, 9, 26, 0.92));
+  padding: 18px 16px 16px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.plasma::after {
+  content: "";
+  position: absolute;
+  right: -40px;
+  top: -40px;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 70%);
+  pointer-events: none;
+}
+
+.plasma:hover { border-color: rgba(167, 139, 250, 0.5); transform: translateY(-3px); }
+
+.plasma-num {
+  font-family: var(--font-head);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #93c5fd;
+}
+
+.plasma h3 { font-size: 1.02rem; margin: 6px 0 3px; }
+.plasma p { font-size: 0.74rem; color: var(--faint); margin: 0; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.cmd-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+  color: #c9c9e4;
+}
+
+.cmd-row:first-child { padding-top: 0; }
+.cmd-row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.cmd-row code {
+  flex: none;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  padding: 6px 11px;
+  border-radius: 8px;
+  background: rgba(139, 92, 246, 0.12);
+  border: 1px solid rgba(167, 139, 250, 0.32);
+  color: #ddd6fe;
+}
+
+.mythic { padding: 24px; }
+.mythic h3 { font-size: 1.02rem; margin-bottom: 6px; }
+.mythic p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+/* ---------- Account panel (login page) ---------- */
+
+.nav-account.is-signed { border-color: rgba(167, 139, 250, 0.5); background: var(--grad-soft); gap: 7px; }
+.nav-account .dot { color: var(--green); box-shadow: none; width: 6px; height: 6px; }
+
+.account-head { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  flex: none;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 14px 30px -14px rgba(124, 58, 237, 0.95);
+}
+
+.order-preview {
+  margin: 0;
+  padding: 14px 16px;
+  max-height: 190px;
+  overflow: auto;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(8, 7, 20, 0.7);
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  color: #c9c9e4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 1024px) {
+  .plasma-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 860px) {
+  .plasma-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 620px) {
+  .plasma-grid { grid-template-columns: 1fr; }
+  .cmd-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .nav-account { padding: 10px 12px; font-size: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
