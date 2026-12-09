@@ -1,7 +1,7 @@
 /* ==========================================================================
    Ryzen SMP — store catalogue
    This file is written by the admin editor (admin.html).
-   Server details, home page words and ranks live here.
+   Server details, home page words, ranks and extra items live here.
    ========================================================================== */
 
 window.VALORIA = {
@@ -14,6 +14,7 @@ window.VALORIA = {
     "heroLead": "Two worlds.",
     "heroAccent": "One blocky home.",
     "heroSub": "Ryzen SMP is a survival server with two concepts: Plasma SMP powers and Altar SMP custom gear. Build, fight and grow your kit on any version.",
+    "heroImage": "",
     "aboutTitle": "Survival that gives every fight a twist.",
     "aboutSub": "Ryzen runs two concepts at once: Plasma SMP powers and Altar SMP custom gear. Here is what you get when you join.",
     "ranksTitle": "Ranks keep Ryzen online."
@@ -25,6 +26,7 @@ window.VALORIA = {
       "price": 150,
       "tagline": "The first step into Ryzen.",
       "icon": "shield",
+      "img": "",
       "flag": "",
       "featured": false,
       "perks": [
@@ -40,6 +42,7 @@ window.VALORIA = {
       "price": 250,
       "tagline": "Tools for the everyday adventurer.",
       "icon": "sword",
+      "img": "",
       "flag": "Popular",
       "featured": true,
       "perks": [
@@ -56,6 +59,7 @@ window.VALORIA = {
       "price": 360,
       "tagline": "Build bigger, travel further.",
       "icon": "castle",
+      "img": "",
       "flag": "",
       "featured": false,
       "perks": [
@@ -72,6 +76,7 @@ window.VALORIA = {
       "price": 520,
       "tagline": "A rank for players who play every day.",
       "icon": "crown",
+      "img": "",
       "flag": "",
       "featured": false,
       "perks": [
@@ -89,6 +94,7 @@ window.VALORIA = {
       "price": 699,
       "tagline": "The top tier of the server.",
       "icon": "gem",
+      "img": "",
       "flag": "Best value",
       "featured": false,
       "perks": [
@@ -106,6 +112,7 @@ window.VALORIA = {
       "price": 699,
       "tagline": "The collector rank. Limited stock.",
       "icon": "star",
+      "img": "",
       "flag": "Limited",
       "featured": false,
       "perks": [
@@ -117,5 +124,6 @@ window.VALORIA = {
         "Your name in /ranks forever"
       ]
     }
-  ]
+  ],
+  "items": []
 };
