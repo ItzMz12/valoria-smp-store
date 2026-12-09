@@ -1,26 +1,33 @@
 /* ==========================================================================
    Ryzen SMP — store catalogue
-   Edit prices, names and perks here. The site reads this file on every page.
+   This file is written by the admin editor (admin.html).
+   Server details, home page words and ranks live here.
    ========================================================================== */
 
 window.VALORIA = {
-  name: "Ryzen SMP",
-  season: "Season 1",
-  // Server address that the site shows and copies.
-  ip: "sg.valoriasmp.fun",
-  // Symbol before each price. Leave "" to show plain numbers.
-  currency: "",
-  discord: "https://discord.gg/gap5XXab9G",
-
-  ranks: [
+  "name": "Ryzen SMP",
+  "season": "Season 1",
+  "ip": "sg.valoriasmp.fun",
+  "currency": "",
+  "discord": "https://discord.gg/gap5XXab9G",
+  "text": {
+    "heroLead": "Two worlds.",
+    "heroAccent": "One blocky home.",
+    "heroSub": "Ryzen SMP is a survival server with two concepts: Plasma SMP powers and Altar SMP custom gear. Build, fight and grow your kit on any version.",
+    "aboutTitle": "Survival that gives every fight a twist.",
+    "aboutSub": "Ryzen runs two concepts at once: Plasma SMP powers and Altar SMP custom gear. Here is what you get when you join.",
+    "ranksTitle": "Ranks keep Ryzen online."
+  },
+  "ranks": [
     {
-      id: "rank-vip",
-      name: "Vip",
-      price: 150,
-      tagline: "The first step into Ryzen.",
-      icon: "shield",
-      flag: "",
-      perks: [
+      "id": "rank-vip",
+      "name": "Vip",
+      "price": 150,
+      "tagline": "The first step into Ryzen.",
+      "icon": "shield",
+      "flag": "",
+      "featured": false,
+      "perks": [
         "Vip chat tag and name colour",
         "2 extra homes and /spawn",
         "+10% experience from all sources",
@@ -28,14 +35,14 @@ window.VALORIA = {
       ]
     },
     {
-      id: "rank-vip-plus",
-      name: "Vip+",
-      price: 250,
-      tagline: "Tools for the everyday adventurer.",
-      icon: "sword",
-      flag: "Popular",
-      featured: true,
-      perks: [
+      "id": "rank-vip-plus",
+      "name": "Vip+",
+      "price": 250,
+      "tagline": "Tools for the everyday adventurer.",
+      "icon": "sword",
+      "flag": "Popular",
+      "featured": true,
+      "perks": [
         "Everything in Vip",
         "4 extra homes and /back",
         "+20% experience from all sources",
@@ -44,13 +51,14 @@ window.VALORIA = {
       ]
     },
     {
-      id: "rank-mvp",
-      name: "MVP",
-      price: 360,
-      tagline: "Build bigger, travel further.",
-      icon: "castle",
-      flag: "",
-      perks: [
+      "id": "rank-mvp",
+      "name": "MVP",
+      "price": 360,
+      "tagline": "Build bigger, travel further.",
+      "icon": "castle",
+      "flag": "",
+      "featured": false,
+      "perks": [
         "Everything in Vip+",
         "6 extra homes and /tpahere",
         "+30% experience from all sources",
@@ -59,13 +67,14 @@ window.VALORIA = {
       ]
     },
     {
-      id: "rank-mvp-plus",
-      name: "MVP+",
-      price: 520,
-      tagline: "A rank for players who play every day.",
-      icon: "crown",
-      flag: "",
-      perks: [
+      "id": "rank-mvp-plus",
+      "name": "MVP+",
+      "price": 520,
+      "tagline": "A rank for players who play every day.",
+      "icon": "crown",
+      "flag": "",
+      "featured": false,
+      "perks": [
         "Everything in MVP",
         "10 extra homes and /feed",
         "+45% experience from all sources",
@@ -75,13 +84,14 @@ window.VALORIA = {
       ]
     },
     {
-      id: "rank-ryzen-plus",
-      name: "Ryzen+",
-      price: 699,
-      tagline: "The top tier of the server.",
-      icon: "gem",
-      flag: "Best value",
-      perks: [
+      "id": "rank-ryzen-plus",
+      "name": "Ryzen+",
+      "price": 699,
+      "tagline": "The top tier of the server.",
+      "icon": "gem",
+      "flag": "Best value",
+      "featured": false,
+      "perks": [
         "Everything in MVP+",
         "16 extra homes and /nick",
         "+60% experience from all sources",
@@ -91,13 +101,14 @@ window.VALORIA = {
       ]
     },
     {
-      id: "rank-daku",
-      name: "Daku",
-      price: 699,
-      tagline: "The collector rank. Limited stock.",
-      icon: "star",
-      flag: "Limited",
-      perks: [
+      "id": "rank-daku",
+      "name": "Daku",
+      "price": 699,
+      "tagline": "The collector rank. Limited stock.",
+      "icon": "star",
+      "flag": "Limited",
+      "featured": false,
+      "perks": [
         "Everything in Ryzen+",
         "24 extra homes and /enderchest",
         "Daku tag and name in tab",
