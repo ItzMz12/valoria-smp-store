@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept — Plasma SMP Guide | Valoria SMP</title>
+<meta name="description" content="How Plasma SMP works on Valoria: 12 unique Plasmas, two equip slots, active and passive abilities, commands and the four Mythic items.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b82f6'/%3E%3Cstop offset='1' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M18 20l14 26 14-26' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="concept">
+<div id="site-nav"></div>
+
+<main>
+  <header class="page-head">
+    <div class="container">
+      <p class="crumb"><a href="index.html">Home</a> / Concept</p>
+      <span class="badge badge--blue">Plasma SMP · Plugin guide</span>
+      <h1 style="margin-top:16px">The Valoria concept</h1>
+      <p>Valoria runs on Plasma SMP. Every player holds a personal power set: two Plasmas, one active ability each, one passive each. Here is the full guide.</p>
+    </div>
+  </header>
+
+  <!-- What is Plasma SMP -->
+  <section class="section" style="padding-top:16px">
+    <div class="container">
+      <div class="split">
+        <div class="reveal">
+          <p class="eyebrow">01 · The plugin</p>
+          <h2 style="font-size:clamp(1.7rem,3.2vw,2.4rem)">What is Plasma SMP?</h2>
+          <p class="lead">Plasma SMP is a Minecraft gameplay plugin that adds 12 unique Plasmas. Each Plasma has one special active ability and one passive ability.</p>
+          <p style="color:#a5a6c8;font-size:0.95rem">A player can equip up to two Plasmas at the same time. That lets you mix two powers and build your own playstyle, instead of following one fixed class.</p>
+          <a class="btn btn-ghost btn-sm" href="#plasmas">See the 12 Plasmas</a>
+        </div>
+
+        <div class="panel panel--grad reveal">
+          <h3 style="font-size:1.2rem">The short version</h3>
+          <div class="sc-body" style="margin-top:18px">
+            <div class="sc-row"><span>Plasmas in the plugin</span><strong>12</strong></div>
+            <div class="sc-row"><span>Plasmas per player</span><strong>2</strong></div>
+            <div class="sc-row"><span>Abilities per Plasma</span><strong>1 active · 1 passive</strong></div>
+            <div class="sc-row"><span>Mythic items</span><strong>4</strong></div>
+            <div class="sc-row"><span>Server versions</span><strong>All versions</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">02 · The basics</p>
+        <h2>How does it work?</h2>
+        <p>Six rules cover the whole system. Learn these and you understand every Plasma on the server.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/></svg></div>
+          <h3>Get Plasmas</h3>
+          <p>Players obtain Plasmas through the server's Plasma system. Craft them from the recipe book.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>One active ability</h3>
+          <p>Every Plasma gives one active ability. You choose when to fire it, and it has its own cooldown.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/></svg></div>
+          <h3>One passive ability</h3>
+          <p>Every Plasma also gives one passive effect. It works all the time while the Plasma is equipped.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="5"/><circle cx="16" cy="16" r="5"/></svg></div>
+          <h3>Two slots</h3>
+          <p>Equip two Plasmas at once. Your first and your second Plasma each have a slot.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h7"/></svg></div>
+          <h3>Commands</h3>
+          <p>Activate and withdraw your Plasmas with simple slash commands. No menus to learn.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>Cooldowns</h3>
+          <p>Every active ability has its own cooldown. Time your fights around it, not against it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- The 12 plasmas -->
+  <section class="section" id="plasmas">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">03 · The roster</p>
+        <h2>The 12 Plasmas</h2>
+        <p>Each Plasma has its own ability and passive effect. Equip any two of them.</p>
+      </div>
+
+      <div class="plasma-grid">
+        <article class="plasma reveal"><span class="plasma-num">01</span><h3>Galactic</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">02</span><h3>Black Hole</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">03</span><h3>Kryptonite</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">04</span><h3>Supernova</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">05</span><h3>Pulsar</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">06</span><h3>Vampire Fang</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">07</span><h3>Techtrip</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">08</span><h3>Overcharge</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">09</span><h3>Placelock</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">10</span><h3>Cyrofreeze</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">11</span><h3>Hellrain</h3><p>Active + passive</p></article>
+        <article class="plasma reveal"><span class="plasma-num">12</span><h3>Uranium</h3><p>Active + passive</p></article>
+      </div>
+
+      <div class="note-line">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        Exact ability numbers and passive effects are posted in the plugin's in-game guide and in the ability showcase on Discord.
+      </div>
+    </div>
+  </section>
+
+  <!-- Commands -->
+  <section class="section section--tight" id="commands">
+    <div class="container">
+      <div class="split" style="align-items:start">
+        <div class="reveal">
+          <p class="eyebrow">04 · Commands</p>
+          <h2 style="font-size:clamp(1.7rem,3.2vw,2.4rem)">How to use your Plasmas</h2>
+          <p class="lead">All commands start with a slash. Type them in the in-game chat.</p>
+          <div class="panel" style="margin-top:26px">
+            <div class="cmd-row"><span>Activate your first Plasma</span><code>/ability 1</code></div>
+            <div class="cmd-row"><span>Activate your second Plasma</span><code>/ability 2</code></div>
+            <div class="cmd-row"><span>Withdraw your first Plasma</span><code>/withdraw 1</code></div>
+            <div class="cmd-row"><span>Withdraw your second Plasma</span><code>/withdraw 2</code></div>
+            <div class="cmd-row"><span>View all crafting recipes</span><code>/recipes</code></div>
+          </div>
+        </div>
+
+        <div class="panel panel--grad reveal">
+          <h3 style="font-size:1.2rem">A good start</h3>
+          <div class="steps" style="margin-top:20px">
+            <div class="step">
+              <span class="step-num"></span>
+              <div><h4>Open /recipes</h4><p>Check what you can craft with the items you already have.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num"></span>
+              <div><h4>Equip one Plasma</h4><p>Use it alone first. Learn the cooldown before you add a second one.</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num"></span>
+              <div><h4>Pick a partner</h4><p>One Plasma for damage, one for escape or healing, is a safe mix.</p></div>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:#a5a6c8;margin:18px 0 0">Staff cannot give Plasmas directly. You earn them in game.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mythic items -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="eyebrow">05 · Mythic items</p>
+        <h2>Four items above the rest</h2>
+        <p>Plasma SMP also adds four special Mythic items. Each one has its own mechanics and its own abilities.</p>
+      </div>
+
+      <div class="grid grid-4">
+        <article class="card mythic reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4l6 6-3 1-4 4-1 3-6-6 3-1 4-4 1-3z"/><path d="M4 20l4-4"/></svg></div>
+          <h3>Warhammer</h3>
+          <p>Heavy melee Mythic with its own special mechanics.</p>
+        </article>
+        <article class="card mythic reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg></div>
+          <h3>Gravity Core</h3>
+          <p>Control item built around pull, push and movement.</p>
+        </article>
+        <article class="card mythic reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5L21 3l-.5 6.5L9 21l-3-3L17.5 6.5"/><path d="M5 19l-2 2"/><path d="M13 8l3 3"/></svg></div>
+          <h3>Warden's Sword</h3>
+          <p>A blade with the deep dark behind it. Special on-hit effects.</p>
+        </article>
+        <article class="card mythic reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c4-3 7-6 7-10a7 7 0 10-14 0c0 4 3 7 7 10z"/></svg></div>
+          <h3>Blood Sword</h3>
+          <p>A life-steal style blade. Exact values are in the in-game guide.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Versions -->
+  <section class="section section--tight">
+    <div class="container">
+      <div class="cta reveal">
+        <span class="badge badge--green"><span class="dot"></span> All versions supported</span>
+        <h2 style="margin-top:16px">Play on the version you already use.</h2>
+        <p>Valoria supports every Minecraft version on Java and Bedrock. You never have to downgrade or buy a second copy.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="ranks.html">See the ranks</a>
+          <a class="btn btn-ghost" href="suggestions.html">Suggest a change</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
