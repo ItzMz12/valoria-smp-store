@@ -178,6 +178,30 @@
 
   /* ---------------- Discord widget ---------------- */
 
+  function inviteCode(url) {
+    var match = String(url || "").match(/(?:discord\.gg\/|discord\.com\/invite\/)([A-Za-z0-9-]+)/);
+    return match ? match[1] : "";
+  }
+
+  // Member counts come from the public invite link, so they work even when
+  // the widget is off. The numbers are approximate, as Discord states.
+  function drawInviteCount(mount) {
+    var code = inviteCode(CFG.discord || "");
+    if (!code || typeof fetch !== "function") return;
+    fetch("https://discord.com/api/v10/invites/" + encodeURIComponent(code) + "?with_counts=true", { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .then(function (data) {
+        if (!data || mount.querySelector("iframe")) return;
+        var count = mount.querySelector("[data-discord-count]");
+        var members = Number(data.approximate_member_count || data.member_count || 0);
+        var online = Number(data.approximate_presence_count || 0);
+        if (!count || !members) return;
+        count.textContent = members.toLocaleString("en-US") + " members" +
+          (online ? " · about " + online.toLocaleString("en-US") + " online now" : "");
+      })
+      .catch(function () { /* keep the plain card */ });
+  }
+
   function initDiscord() {
     $all("[data-discord-widget]").forEach(function (mount) {
       // The join card always shows, so the box is never empty.
@@ -189,6 +213,7 @@
           '<a class="btn btn-discord btn-sm" href="' + esc(CFG.discord || "#") + '" target="_blank" rel="noopener">Open Discord</a>' +
           '<span class="discord-members" data-discord-count>Community hub · staff online every day</span>' +
         "</div>";
+      drawInviteCount(mount);
       if (!DISCORD_GUILD) return;
 
       // Ask Discord if the widget is on. If it is off, the card stays as it is.
