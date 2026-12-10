@@ -23,12 +23,20 @@
     return el;
   }
 
+  var extraCss = document.createElement("link");
+  extraCss.rel = "stylesheet";
+  extraCss.href = "assets/css/extras.css";
+  head.appendChild(extraCss);
+
   script("pagewords.js");
   script("words.js");
+  script("content.js");
+  script("extras.js");
 
   var edit = false;
   try { edit = new URLSearchParams(location.search).get("edit") === "1"; } catch (err) { edit = false; }
   if (!edit) return;
+
 
   var css = document.createElement("link");
   css.rel = "stylesheet";

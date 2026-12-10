@@ -13,7 +13,7 @@ window.VALORIA = {
   "name": "Ryzen SMP",
   "season": "Season 1",
   "ip": "sg.valoriasmp.fun",
-  "currency": "",
+  "currency": "₹",
   "discord": "https://discord.gg/gap5XXab9G",
   "theme": "blue",
   "pages": {},
