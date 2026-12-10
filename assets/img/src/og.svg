@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070611"/>
+      <stop offset="0.55" stop-color="#0b0a1e"/>
+      <stop offset="1" stop-color="#080718"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a855f7"/>
+      <stop offset="1" stop-color="#6366f1"/>
+    </linearGradient>
+    <linearGradient id="text" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#bfdbfe"/>
+      <stop offset="0.5" stop-color="#ddd6fe"/>
+      <stop offset="1" stop-color="#f3e8ff"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.55"/>
+      <stop offset="0.6" stop-color="#3b82f6" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="68" height="68" patternUnits="userSpaceOnUse">
+      <path d="M68 0H0v68" fill="none" stroke="#8c82ff" stroke-opacity="0.09" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <ellipse cx="900" cy="250" rx="420" ry="330" fill="url(#glow)"/>
+
+  <!-- blocky skyline -->
+  <g opacity="0.55">
+    <rect x="880" y="380" width="70" height="70" fill="#1c1840"/>
+    <rect x="950" y="340" width="70" height="110" fill="#241d52"/>
+    <rect x="1020" y="400" width="70" height="50" fill="#1c1840"/>
+    <rect x="1090" y="360" width="70" height="90" fill="#241d52"/>
+    <rect x="880" y="450" width="280" height="70" fill="#171335"/>
+    <rect x="880" y="520" width="280" height="110" fill="#120f2a"/>
+  </g>
+
+  <!-- floating crystal -->
+  <g transform="translate(930 250)">
+    <polygon points="0,-120 78,-40 0,120 -78,-40" fill="url(#purple)" opacity="0.95"/>
+    <polygon points="0,-120 78,-40 0,20 -78,-40" fill="#c4b5fd" opacity="0.55"/>
+    <polygon points="0,20 78,-40 0,120" fill="#6d28d9" opacity="0.6"/>
+    <circle cx="0" cy="0" r="150" fill="url(#glow)"/>
+  </g>
+
+  <!-- altar blocks -->
+  <g fill="#211a49">
+    <rect x="850" y="470" width="170" height="26" rx="4"/>
+    <rect x="820" y="496" width="230" height="26" rx="4"/>
+    <rect x="790" y="522" width="290" height="26" rx="4"/>
+  </g>
+
+  <!-- brand mark -->
+  <g transform="translate(96 92)">
+    <rect width="86" height="86" rx="20" fill="url(#blue)"/>
+    <path d="M22 24l21 40 21-40" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <text x="204" y="152" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="30" letter-spacing="8" fill="#a5b4fc">SURVIVAL SMP</text>
+
+  <text x="96" y="300" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="96" font-weight="bold" fill="url(#text)">RYZEN SMP</text>
+
+  <text x="96" y="376" font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="34" fill="#c4b5fd">Plasma powers. Altar gear.</text>
+
+  <g font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="26" fill="#93c5fd">
+    <rect x="96" y="430" width="470" height="66" rx="14" fill="#101a3a" stroke="#3b82f6" stroke-opacity="0.45"/>
+    <text x="124" y="473">sg.valoriasmp.fun</text>
+  </g>
+
+  <g font-family="Verdana, 'DejaVu Sans', sans-serif" font-size="24" fill="#a5a6c8">
+    <text x="96" y="552">Java and Bedrock · All versions · No pay-to-win</text>
+  </g>
+</svg>
