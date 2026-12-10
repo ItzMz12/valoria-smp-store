@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leaderboard — Ryzen SMP</title>
+<meta name="description" content="Ryzen SMP Season 1 leaderboard: top players by kills and playtime, with their Plasma mix.">
+<link rel="canonical" href="https://itzmz12.github.io/valoria-smp-store/leaderboard.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryzen SMP">
+<meta property="og:title" content="Leaderboard — Ryzen SMP">
+<meta property="og:description" content="The top players of Season 1: kills, playtime and Plasma mix.">
+<meta property="og:image" content="https://itzmz12.github.io/valoria-smp-store/assets/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/og-image.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/minecraft.css">
+<link rel="stylesheet" href="assets/css/extras.css">
+<script>try{var t=localStorage.getItem("ryzen-theme");if(t==="blue"||t==="purple")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body data-page="leaderboard">
+<div id="site-nav"></div>
+
+<main>
+  <header class="page-head">
+    <div class="container">
+      <p class="crumb"><a href="index.html">Home</a> / Leaderboard</p>
+      <span class="badge badge--blue">Season 1</span>
+      <h1 style="margin-top:16px">Leaderboard</h1>
+      <p>The top ten players of the season. Kills count PvP kills in the arena and in agreed fights. Playtime counts the hours on the server.</p>
+    </div>
+  </header>
+
+  <section class="section" style="padding-top:16px">
+    <div class="container">
+      <div class="section-head section-head--row reveal">
+        <div>
+          <p class="eyebrow">Top players · Plasma SMP</p>
+          <h2 style="font-size:clamp(1.6rem,3vw,2.2rem)">Season 1 standings</h2>
+          <p>Stats come from the in-game records. Staff update this table every week.</p>
+        </div>
+        <span class="badge">Updated 10 Dec 2026</span>
+      </div>
+
+      <div class="board reveal" data-leaderboard></div>
+
+      <div class="note-line" style="margin-top:20px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+        The board is a static list in <code>assets/js/content.js</code>. Staff edit the names, kills and hours there.
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container">
+      <div class="grid grid-3">
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3.5L21 3l-.5 6.5L9 21l-3-3L17.5 6.5"/><path d="M5 19l-2 2"/></svg></div>
+          <h3>Most kills</h3>
+          <p>Win a fight in the arena or an agreed duel. A kill in a safe zone does not count.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></div>
+          <h3>Most playtime</h3>
+          <p>Hours on the server. AFK time is not counted after ten minutes.</p>
+        </article>
+        <article class="card feature reveal">
+          <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+          <h3>Best Plasma mix</h3>
+          <p>The two Plasmas a player uses most. Change your mix and the board shows it next week.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/boot.js"></script>
+</body>
+</html>
