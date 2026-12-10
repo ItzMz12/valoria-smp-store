@@ -28,6 +28,11 @@
   extraCss.href = "assets/css/extras.css";
   head.appendChild(extraCss);
 
+  var polishCss = document.createElement("link");
+  polishCss.rel = "stylesheet";
+  polishCss.href = "assets/css/polish.css";
+  head.appendChild(polishCss);
+
   script("pagewords.js");
   script("words.js");
   script("content.js");
