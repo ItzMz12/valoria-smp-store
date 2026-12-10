@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Ryzen SMP — extras
+   Live status, copy button, Discord widget, gallery, rank table, reviews,
+   leaderboard, vote sites and small home page sections.
+   ========================================================================== */
+
+/* ---------- Live server status ---------- */
+
+.status-card {
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(165deg, rgba(27, 23, 58, 0.8), rgba(11, 9, 26, 0.94));
+  padding: 20px 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.status-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.status-head h3 { font-size: 1rem; margin: 0; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.pill .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.pill--online { color: #86efac; border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.1); }
+.pill--offline { color: #fca5a5; border-color: rgba(251, 113, 133, 0.4); background: rgba(251, 113, 133, 0.1); }
+.pill--wait { color: #c7d2fe; border-color: rgba(129, 140, 248, 0.4); background: rgba(129, 140, 248, 0.1); }
+
+.status-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.status-metrics div {
+  padding: 11px 12px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: rgba(8, 7, 20, 0.55);
+}
+.status-metrics strong { display: block; font-family: var(--font-head); font-size: 1.15rem; line-height: 1.2; }
+.status-metrics span { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+
+.status-note { font-size: 0.76rem; color: var(--faint); margin: 0; line-height: 1.5; }
+.status-note a { color: #c4b5fd; }
+
+.ping-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+.ping-bars i { width: 4px; border-radius: 1px; background: #4b4c70; }
+.ping-bars i:nth-child(1) { height: 5px; }
+.ping-bars i:nth-child(2) { height: 9px; }
+.ping-bars i:nth-child(3) { height: 14px; }
+.ping-bars.is-good i { background: #34d399; }
+.ping-bars.is-mid i { background: #fbbf24; }
+.ping-bars.is-bad i { background: #fb7185; }
+
+/* ---------- Copy IP button ---------- */
+
+.ip-copy.is-copied,
+.ip-copy[data-copied="true"] {
+  color: #86efac;
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+/* Footer IP button, styled as a footer link */
+.footer-ip {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.16s ease;
+}
+.footer-ip:hover { color: #fff; }
+.footer-ip.is-copied { color: #86efac; }
+
+/* Roadmap items (no counter) */
+.roadmap-item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(17, 14, 36, 0.65);
+}
+.roadmap-item h3 { font-size: 0.95rem; margin: 0 0 4px; }
+.roadmap-item p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.roadmap-item .badge { white-space: nowrap; }
+
+/* ---------- Discord widget ---------- */
+
+.discord-widget {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: rgba(11, 9, 26, 0.9);
+}
+.discord-widget iframe { display: block; width: 100%; height: 420px; border: 0; }
+
+.discord-fallback { padding: 26px 24px; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.discord-fallback .brand-mark { width: 52px; height: 52px; border-radius: 14px; font-size: 1.3rem; }
+.discord-fallback h3 { margin: 0; font-size: 1.15rem; }
+.discord-fallback p { margin: 0; font-size: 0.88rem; color: var(--muted); max-width: 42ch; }
+.discord-members { font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+
+/* ---------- Gallery ---------- */
+
+.gallery { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+.gallery-tile {
+  position: relative;
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #0b0a1c;
+  min-height: 220px;
+}
+.gallery-tile img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 10; transition: transform 0.4s ease; }
+.gallery-tile:hover img { transform: scale(1.04); }
+.gallery-tile span {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(6, 5, 15, 0.82);
+  border: 1px solid var(--line-strong);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ddd6fe;
+}
+.gallery-side { display: grid; gap: 18px; }
+.gallery-side .gallery-tile { min-height: 0; }
+
+.video-frame {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background:
+    radial-gradient(420px 220px at 50% 0%, rgba(139, 92, 246, 0.28), transparent 70%),
+    #0b0a1c;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 24px;
+}
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video-frame .play {
+  width: 62px; height: 62px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--grad); color: #fff; margin: 0 auto 14px;
+  box-shadow: var(--glow);
+}
+.video-frame .play svg { width: 24px; height: 24px; }
+.video-frame p { font-size: 0.82rem; color: var(--faint); margin: 6px 0 0; }
+
+/* ---------- Rank comparison table ---------- */
+
+.table-wrap { overflow-x: auto; border-radius: var(--radius); border: 1px solid var(--line-strong); background: rgba(11, 9, 26, 0.75); }
+.rank-table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 0.88rem; }
+.rank-table th, .rank-table td { padding: 13px 14px; text-align: center; border-bottom: 1px solid var(--line); }
+.rank-table thead th { position: sticky; top: 0; background: #130f2c; font-family: var(--font-head); font-size: 0.82rem; letter-spacing: 0.06em; }
+.rank-table thead th:first-child, .rank-table tbody th { text-align: left; }
+.rank-table tbody th { font-weight: 500; color: #c9c9e4; font-family: var(--font-body); }
+.rank-table tbody tr:last-child th, .rank-table tbody tr:last-child td { border-bottom: 0; }
+.rank-table tbody tr:hover { background: rgba(139, 92, 246, 0.06); }
+.rank-table .col-pop { background: rgba(139, 92, 246, 0.08); }
+.rank-table .price-cell { font-family: var(--font-head); font-weight: 700; font-size: 1rem; color: #fff; }
+.rank-table .yes { color: #6ee7b7; }
+.rank-table .no { color: #4b4c70; }
+.rank-table svg { width: 17px; height: 17px; display: inline-block; vertical-align: middle; }
+.rank-table .tier-name { display: inline-block; font-family: var(--font-head); font-weight: 700; }
+
+/* ---------- Reviews ---------- */
+
+.review {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: linear-gradient(165deg, rgba(27, 23, 58, 0.7), rgba(11, 9, 26, 0.9));
+}
+.review p { margin: 0; font-size: 0.94rem; color: #d6d7ee; line-height: 1.65; }
+.review .stars { display: flex; gap: 3px; color: #fbbf24; }
+.review .stars svg { width: 15px; height: 15px; }
+.review-by { display: flex; align-items: center; gap: 10px; font-size: 0.8rem; color: var(--muted); }
+.review-by .avatar { width: 34px; height: 34px; border-radius: 10px; font-size: 0.85rem; }
+
+/* ---------- Leaderboard ---------- */
+
+.board { border-radius: var(--radius); border: 1px solid var(--line-strong); overflow: hidden; background: rgba(11, 9, 26, 0.8); }
+.board-row {
+  display: grid;
+  grid-template-columns: 54px 1.4fr 1.6fr 0.8fr 0.7fr;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+.board-row:last-child { border-bottom: 0; }
+.board-row.board-head { background: #130f2c; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.board-row .place { font-family: var(--font-head); font-weight: 800; color: #a5b4fc; }
+.board-row .place.top { color: #fcd34d; }
+.board-row .who { display: flex; align-items: center; gap: 10px; font-family: var(--font-head); font-weight: 600; }
+.board-row .who .avatar { width: 28px; height: 28px; border-radius: 8px; font-size: 0.72rem; }
+.board-row .plasma { color: var(--muted); font-size: 0.84rem; }
+.board-row .num { text-align: right; font-variant-numeric: tabular-nums; }
+.board-row span.hide-sm { display: block; }
+
+/* ---------- Vote sites ---------- */
+
+.vote-card { display: grid; gap: 10px; padding: 22px; border-radius: var(--radius); border: 1px solid var(--line); background: rgba(17, 14, 36, 0.75); }
+.vote-card h3 { font-size: 1.02rem; margin: 0; }
+.vote-card .host { font-size: 0.75rem; color: var(--faint); letter-spacing: 0.06em; text-transform: uppercase; }
+.vote-card .btn { justify-self: start; }
+.vote-note { font-size: 0.78rem; color: var(--faint); }
+
+/* ---------- FAQ ---------- */
+
+.faq { display: grid; gap: 12px; }
+.faq details {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(17, 14, 36, 0.7);
+  padding: 0 18px;
+}
+.faq details[open] { border-color: rgba(167, 139, 250, 0.42); background: rgba(23, 19, 48, 0.8); }
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 16px 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.98rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: #c4b5fd; font-size: 1.2rem; line-height: 1; }
+.faq details[open] summary::after { content: "–"; }
+.faq details > div { padding: 0 0 16px; font-size: 0.9rem; color: #c3c4e0; line-height: 1.7; }
+.faq details > div p { margin: 0 0 10px; }
+.faq details > div p:last-child { margin-bottom: 0; }
+.faq code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.82rem; padding: 2px 6px; border-radius: 6px; background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(167, 139, 250, 0.3); color: #ddd6fe; }
+
+/* ---------- Rules list ---------- */
+
+.rule-list { display: grid; gap: 12px; counter-reset: rule; }
+.rule-item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(17, 14, 36, 0.65);
+}
+.rule-item::before {
+  counter-increment: rule;
+  content: counter(rule, decimal-leading-zero);
+  font-family: var(--font-head);
+  font-weight: 800;
+  color: #a5b4fc;
+  font-size: 0.9rem;
+  padding-top: 2px;
+}
+.rule-item h3 { font-size: 0.98rem; margin: 0 0 4px; }
+.rule-item p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+/* ---------- Legal text ---------- */
+
+.legal-text h2 { font-size: 1.4rem; margin: 34px 0 10px; }
+.legal-text h2:first-child { margin-top: 0; }
+.legal-text h3 { font-size: 1rem; margin: 20px 0 6px; }
+.legal-text p, .legal-text li { font-size: 0.92rem; color: var(--muted); line-height: 1.75; }
+.legal-text ul { padding-left: 20px; }
+.legal-text a { color: #c4b5fd; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1024px) {
+  .gallery { grid-template-columns: 1fr; }
+  .gallery-side { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .board-row { grid-template-columns: 42px 1.3fr 1fr 0.7fr; }
+  .board-row .plasma { display: none; }
+  .board-row.board-head span:nth-child(3) { display: none; }
+}
+
+@media (max-width: 620px) {
+  .status-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .status-metrics div { padding: 9px 8px; }
+  .status-metrics strong { font-size: 0.98rem; }
+  .status-metrics span { font-size: 0.6rem; }
+  .gallery-side { grid-template-columns: 1fr; }
+  .board-row { grid-template-columns: 34px 1fr 0.8fr; padding: 11px 12px; font-size: 0.84rem; }
+  .board-row .board-head { display: none; }
+  .board-row span:nth-child(4) { display: none; }
+  .review { padding: 18px; }
+  .rule-item { grid-template-columns: 30px 1fr; padding: 14px; }
+  .roadmap-item { grid-template-columns: 1fr; gap: 8px; }
+}
