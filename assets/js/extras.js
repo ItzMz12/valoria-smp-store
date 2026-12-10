@@ -13,7 +13,7 @@
 
   /* Put your Discord server ID here to show the live member widget.
      Discord > Server Settings > Widget > Enable, then copy the Server ID. */
-  var DISCORD_GUILD = "";
+  var DISCORD_GUILD = "1516099444674658516";
 
   var API = "https://api.mcsrvstat.us/3/";
 
@@ -180,26 +180,36 @@
 
   function initDiscord() {
     $all("[data-discord-widget]").forEach(function (mount) {
-      if (!DISCORD_GUILD) {
-        mount.innerHTML =
-          '<div class="discord-fallback">' +
-            '<span class="brand-mark">R</span>' +
-            '<h3>Join the Ryzen Discord</h3>' +
-            '<p>Talk to staff, read the rules and find a team. Member count and live chat show on Discord.</p>' +
-            '<a class="btn btn-discord btn-sm" href="' + esc(CFG.discord || "#") + '" target="_blank" rel="noopener">Open Discord</a>' +
-            '<span class="discord-members">Community hub · staff online every day</span>' +
-          "</div>";
-        return;
-      }
-      var frame = document.createElement("iframe");
-      frame.src = "https://discord.com/widget?id=" + encodeURIComponent(DISCORD_GUILD) + "&theme=dark";
-      frame.width = "100%";
-      frame.height = "420";
-      frame.allowTransparency = "true";
-      frame.frameBorder = "0";
-      frame.setAttribute("sandbox", "allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts");
-      frame.title = "Ryzen SMP Discord";
-      mount.appendChild(frame);
+      // The join card always shows, so the box is never empty.
+      mount.innerHTML =
+        '<div class="discord-fallback">' +
+          '<span class="brand-mark">R</span>' +
+          '<h3>Join the Ryzen Discord</h3>' +
+          '<p>Talk to staff, read the rules and find a team. Member count and live chat show on Discord.</p>' +
+          '<a class="btn btn-discord btn-sm" href="' + esc(CFG.discord || "#") + '" target="_blank" rel="noopener">Open Discord</a>' +
+          '<span class="discord-members" data-discord-count>Community hub · staff online every day</span>' +
+        "</div>";
+      if (!DISCORD_GUILD) return;
+
+      // Ask Discord if the widget is on. If it is off, the card stays as it is.
+      fetch("https://discord.com/api/guilds/" + encodeURIComponent(DISCORD_GUILD) + "/widget.json", { cache: "no-store" })
+        .then(function (res) { return res.ok ? res.json() : null; })
+        .then(function (data) {
+          if (!data || !data.name) return;
+          var count = mount.querySelector("[data-discord-count]");
+          var online = Number(data.presence_count || 0);
+          if (count) count.textContent = online + " online now · " + (data.members ? data.members.length : online) + " in chat";
+          var frame = document.createElement("iframe");
+          frame.src = "https://discord.com/widget?id=" + encodeURIComponent(DISCORD_GUILD) + "&theme=dark";
+          frame.width = "100%";
+          frame.height = "420";
+          frame.allowTransparency = "true";
+          frame.frameBorder = "0";
+          frame.setAttribute("sandbox", "allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts");
+          frame.title = "Ryzen SMP Discord";
+          mount.insertBefore(frame, mount.firstChild);
+        })
+        .catch(function () { /* keep the join card */ });
     });
   }
 
