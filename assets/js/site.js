@@ -512,10 +512,14 @@
     );
   }
 
-  function renderProducts(targetId) {
+  function renderProducts(targetId, only) {
     var target = document.getElementById(targetId);
     if (!target) return;
-    target.innerHTML = (CFG.ranks || []).map(cardHTML).join("");
+    var list = CFG.ranks || [];
+    if (only && only.length) {
+      list = list.filter(function (r) { return only.indexOf(r.id) > -1; });
+    }
+    target.innerHTML = list.map(cardHTML).join("");
   }
 
   function renderItems() {
@@ -609,12 +613,91 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     });
+    function closeMenu() {
+      links.classList.remove("is-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open menu");
+    }
+
     links.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        links.classList.remove("is-open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
+      if (e.target.closest("a")) closeMenu();
     });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeMenu();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!links.classList.contains("is-open")) return;
+      if (e.target.closest(".nav")) return;
+      closeMenu();
+    });
+  }
+
+  /* ---------------- Page chrome ---------------- */
+
+  function initChrome() {
+    var progress = document.createElement("div");
+    progress.className = "scroll-progress";
+    progress.setAttribute("aria-hidden", "true");
+    document.body.appendChild(progress);
+
+    var top = document.createElement("button");
+    top.type = "button";
+    top.className = "to-top";
+    top.setAttribute("aria-label", "Back to top");
+    top.innerHTML = ICONS.arrow;
+    top.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.body.appendChild(top);
+
+    var nav = null;
+
+    function onScroll() {
+      if (!nav) nav = document.querySelector(".nav");
+      var doc = document.documentElement;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var room = doc.scrollHeight - window.innerHeight;
+      progress.style.width = (room > 0 ? Math.min(y / room, 1) * 100 : 0) + "%";
+      if (nav) nav.classList.toggle("is-scrolled", y > 8);
+      top.classList.toggle("is-on", y > 620);
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+  }
+
+  /* Numbers in the hero count up once they come into view. */
+  function initCounters() {
+    var nodes = document.querySelectorAll("[data-count]");
+    if (!nodes.length) return;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm || !("IntersectionObserver" in window) || typeof requestAnimationFrame !== "function") return;
+
+    function run(node) {
+      var target = Number(node.getAttribute("data-count")) || 0;
+      var started = null;
+      function tick(now) {
+        if (started === null) started = now;
+        var part = Math.min((now - started) / 850, 1);
+        node.textContent = String(Math.round(target * (1 - Math.pow(1 - part, 3))));
+        if (part < 1) requestAnimationFrame(tick);
+      }
+      node.textContent = "0";
+      requestAnimationFrame(tick);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        run(entry.target);
+      });
+    }, { threshold: 0.5 });
+
+    for (var i = 0; i < nodes.length; i++) io.observe(nodes[i]);
   }
 
   /* ---------------- Events ---------------- */
@@ -660,6 +743,14 @@
   /* ---------------- Boot ---------------- */
 
   function boot() {
+    // Every page gets the polish styles, even pages without the extra CSS link.
+    if (!document.querySelector('link[href="assets/css/polish.css"]')) {
+      var polish = document.createElement("link");
+      polish.rel = "stylesheet";
+      polish.href = "assets/css/polish.css";
+      document.head.appendChild(polish);
+    }
+
     document.body.insertAdjacentHTML("beforeend",
       '<div id="cart-root"></div>' +
       '<div class="toast" id="toast" role="status" aria-live="polite"></div>');
@@ -670,10 +761,13 @@
     renderCartDrawer();
     renderCart();
     renderProducts("ranks-grid");
+    renderProducts("home-ranks", ["rank-vip-plus", "rank-mvp-plus", "rank-ryzen-plus"]);
     renderItems();
     initIp();
     applyText();
     initNavToggle();
+    initChrome();
+    initCounters();
     initReveal();
   }
 
