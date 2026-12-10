@@ -37,6 +37,24 @@ You can also:
 A save is a commit to `assets/js/data.js`, so GitHub Pages publishes it in about one minute.
 The key stays in that browser only. Anyone can open the page, but no one can save without a valid key.
 
+### Edit the page itself
+
+Open any page with `?edit=1`, for example `index.html?edit=1` or `ranks.html?edit=1`.
+There is an **Edit the page itself** button in `admin.html` that opens this mode.
+The page looks the same as the live site, and you change it where it stands.
+
+1. Type the staff password.
+2. If the page asks for a key, paste the same GitHub key once.
+3. Click any word and type over it. Click a rank or an item card to change its
+   name, price, short line, perks and picture.
+4. Use **+ Rank** and **+ Item** to add new ones. Use **Theme** to set the colours
+   that new visitors see first.
+5. Press **Save**.
+
+The words you change are saved in `assets/js/pagewords.js`. That file is separate,
+so the older `admin.html` editor never erases them. Ranks, items, pictures and the
+server details still go to `assets/js/data.js`.
+
 ### Staff password
 
 The password is `ValoriaStoreAd`. The page keeps the editor open for the rest of the
@@ -58,6 +76,7 @@ window.VALORIA = {
   ip: "sg.valoriasmp.fun",                       // server address shown on the site
   currency: "",                                  // symbol before prices, e.g. "$" or "₹"
   discord: "https://discord.gg/gap5XXab9G",      // invite link
+  theme: "blue",                                 // colours new visitors see: "blue" or "purple"
   text: { ... },                                 // home page words, plus text.heroImage
   ranks: [ ... ],
   items: [ ... ]                                 // extra store items, same shape as a rank
@@ -68,6 +87,7 @@ window.VALORIA = {
 - **Prices and perks:** edit the `ranks` list. Each rank needs `id`, `name`, `price`, `tagline`, `icon` and `perks`. Add `img` to show a picture in place of the icon.
 - **Extra items:** edit the `items` list. It has the same shape as a rank, so the same fields work.
 - **Home page words and banner:** edit `text`. Set `text.heroImage` to a picture path or web link to show a banner under the hero.
+- **Page words:** words changed in the page editor are stored in `assets/js/pagewords.js`, one list per page.
 - **Pictures:** uploaded files are stored as a path such as `assets/img/uploads/vip-1.png`. You can also paste a full web link.
 - **Currency:** set `currency` to a symbol. Leave `""` to show plain numbers.
 - **Discord link:** change `discord` once and every button updates.
