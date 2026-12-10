@@ -1,1 +1,339 @@
-@@CSS@@
+/* ==========================================================================
+   Ryzen SMP — click-to-edit mode styles
+   Only used when a page is opened with ?edit=1.
+   ========================================================================== */
+
+:root {
+  --le-bg: #0e0d20;
+  --le-panel: #17162e;
+  --le-line: rgba(150, 140, 255, 0.28);
+  --le-text: #e8e6ff;
+  --le-muted: #a5a6c8;
+  --le-accent: #7c6cff;
+  --le-ok: #34d399;
+  --le-bad: #fb7185;
+}
+
+/* ---------- Editable words ---------- */
+
+.le-on .le-text {
+  outline: 1px dashed rgba(124, 108, 255, 0.5);
+  outline-offset: 3px;
+  border-radius: 4px;
+  cursor: text;
+  transition: background 0.15s ease, outline-color 0.15s ease;
+}
+
+.le-on .le-text:hover {
+  background: rgba(124, 108, 255, 0.16);
+  outline-color: var(--le-accent);
+}
+
+.le-on .le-text:focus {
+  outline: 2px solid var(--le-accent);
+  background: rgba(124, 108, 255, 0.2);
+}
+
+.le-on main a,
+.le-on main button {
+  cursor: pointer;
+}
+
+.le-on main .product {
+  cursor: pointer;
+}
+
+.le-on main .product:hover {
+  outline: 2px solid var(--le-accent);
+  outline-offset: 4px;
+}
+
+/* Banner picture that has no file yet */
+
+.le-on .site-banner.le-empty {
+  min-height: 160px;
+  background: rgba(124, 108, 255, 0.1);
+  border: 2px dashed var(--le-accent);
+  cursor: pointer;
+}
+
+.le-on .site-banner.le-empty::after {
+  content: "Click to add a banner picture";
+  display: block;
+  padding: 60px 12px;
+  text-align: center;
+  color: var(--le-text);
+  font: 600 0.95rem/1.4 "Inter", system-ui, sans-serif;
+}
+
+/* ---------- Bottom bar ---------- */
+
+.le-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 9990;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: min(1180px, calc(100% - 24px));
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--le-line);
+  background: rgba(14, 13, 32, 0.96);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  color: var(--le-text);
+  font: 500 0.85rem/1.3 "Inter", system-ui, sans-serif;
+}
+
+.le-dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--le-accent);
+  box-shadow: 0 0 0 4px rgba(124, 108, 255, 0.2);
+}
+
+.le-title { letter-spacing: 0.02em; }
+
+.le-status {
+  flex: 1 1 220px;
+  min-width: 120px;
+  color: var(--le-muted);
+}
+
+.le-status.is-ok { color: var(--le-ok); }
+.le-status.is-bad { color: var(--le-bad); }
+
+.le-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.le-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--le-line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--le-text);
+  font: 600 0.82rem/1 "Inter", system-ui, sans-serif;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.le-btn:hover { background: rgba(255, 255, 255, 0.12); }
+.le-btn:disabled { opacity: 0.55; cursor: default; }
+
+.le-btn.le-primary {
+  background: linear-gradient(120deg, #3b82f6, #a855f7);
+  border-color: transparent;
+  color: #fff;
+}
+
+.le-btn.le-quiet { background: transparent; color: var(--le-muted); }
+
+.le-btn.le-danger {
+  border-color: rgba(251, 113, 133, 0.4);
+  color: #fecdd3;
+  background: rgba(251, 113, 133, 0.12);
+}
+
+/* ---------- Modal (password, key) ---------- */
+
+.le-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(6, 5, 16, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+.le-modal-card {
+  width: min(460px, 100%);
+  padding: 26px;
+  border-radius: 18px;
+  border: 1px solid var(--le-line);
+  background: var(--le-panel);
+  color: var(--le-text);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  font: 400 0.9rem/1.5 "Inter", system-ui, sans-serif;
+}
+
+.le-modal-card h2 {
+  margin: 0 0 8px;
+  font: 700 1.3rem/1.2 "Outfit", system-ui, sans-serif;
+}
+
+.le-modal-card p { color: var(--le-muted); margin: 0 0 16px; }
+
+.le-modal-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.le-fine {
+  margin: 14px 0 0;
+  font-size: 0.78rem;
+  color: var(--le-muted);
+}
+
+.le-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--le-line);
+  background: rgba(8, 7, 20, 0.75);
+  color: var(--le-text);
+  font: 500 0.9rem/1.4 "Inter", system-ui, sans-serif;
+}
+
+.le-input:focus {
+  outline: none;
+  border-color: var(--le-accent);
+  box-shadow: 0 0 0 3px rgba(124, 108, 255, 0.25);
+}
+
+/* ---------- Product drawer ---------- */
+
+.le-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9980;
+  background: rgba(6, 5, 16, 0.6);
+}
+
+.le-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9995;
+  display: flex;
+  flex-direction: column;
+  width: min(430px, 100%);
+  border-left: 1px solid var(--le-line);
+  background: var(--le-panel);
+  color: var(--le-text);
+  font: 400 0.88rem/1.45 "Inter", system-ui, sans-serif;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.le-drawer-head,
+.le-drawer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--le-line);
+}
+
+.le-drawer-foot {
+  border-bottom: 0;
+  border-top: 1px solid var(--le-line);
+}
+
+.le-drawer-head h3 {
+  margin: 2px 0 0;
+  font: 700 1.15rem/1.2 "Outfit", system-ui, sans-serif;
+}
+
+.le-eyebrow {
+  margin: 0;
+  font: 600 0.7rem/1 "Inter", system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--le-muted);
+}
+
+.le-x {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 9px;
+  border: 1px solid var(--le-line);
+  background: transparent;
+  color: var(--le-text);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.le-drawer-body {
+  flex: 1;
+  overflow: auto;
+  padding: 16px 18px 24px;
+  display: grid;
+  gap: 14px;
+}
+
+.le-field {
+  display: grid;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--le-muted);
+}
+
+.le-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.le-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  color: var(--le-text);
+}
+
+.le-thumb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.le-thumb {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  flex: none;
+  border-radius: 10px;
+  border: 2px dashed var(--le-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--le-muted);
+  font-size: 0.72rem;
+  overflow: hidden;
+}
+
+.le-thumb.has-img { border-style: solid; }
+.le-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.le-upload { position: relative; cursor: pointer; margin: 0; }
+
+@media (max-width: 720px) {
+  .le-bar { bottom: 8px; padding: 8px 10px; }
+  .le-status { flex-basis: 100%; order: 4; font-size: 0.78rem; }
+  .le-actions { width: 100%; justify-content: space-between; }
+  .le-btn { padding: 7px 10px; font-size: 0.76rem; }
+  .le-two { grid-template-columns: 1fr; }
+}
