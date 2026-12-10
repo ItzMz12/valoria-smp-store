@@ -184,7 +184,9 @@
     { key: "concept", label: "Plasma", href: "concept.html" },
     { key: "altar", label: "Altar", href: "altar.html" },
     { key: "ranks", label: "Ranks", href: "ranks.html" },
-    { key: "suggestions", label: "Suggestions", href: "suggestions.html" }
+    { key: "rules", label: "Rules", href: "rules.html" },
+    { key: "news", label: "News", href: "news.html" },
+    { key: "vote", label: "Vote", href: "vote.html" }
   ];
 
   function themeSwitch() {
@@ -285,31 +287,34 @@
                 '<span class="brand-mark">R</span>' +
                 '<span class="brand-text"><span class="brand-name">RYZEN</span><span class="brand-sub">Survival SMP</span></span>' +
               "</a>" +
-              '<p style="margin-top:16px">A survival server with two concepts: Plasma SMP powers and Altar SMP custom gear. Fair play for every player.</p>' +
+              '<p style="margin-top:16px">Ryzen SMP is a survival server with two concepts: Plasma SMP powers and Altar SMP custom gear. Fair play for every player.</p>' +
               '<a class="btn btn-discord btn-sm" style="margin-top:6px" href="' + CFG.discord + '" target="_blank" rel="noopener">' +
                 ICONS.discord + " Join our Discord</a>" +
             "</div>" +
             '<div><h4>Store</h4><ul>' +
               '<li><a href="ranks.html">Ranks</a></li>' +
+              '<li><a href="ranks.html#items-section">Extra items</a></li>' +
               '<li><a href="#" data-cart-open>Your cart</a></li>' +
               '<li><a href="login.html">Account login</a></li>' +
             "</ul></div>" +
             '<div><h4>Server</h4><ul>' +
               '<li><a href="concept.html">Plasma concept</a></li>' +
               '<li><a href="altar.html">Altar concept</a></li>' +
-              '<li><a href="suggestions.html">Suggestions</a></li>' +
-              '<li><a href="index.html#features">Features</a></li>' +
-              '<li><a href="index.html#join">How to join</a></li>' +
+              '<li><a href="rules.html">Rules and FAQ</a></li>' +
+              '<li><a href="news.html">Season 1 news</a></li>' +
+              '<li><a href="leaderboard.html">Leaderboard</a></li>' +
+              '<li><a href="vote.html">Vote for us</a></li>' +
             "</ul></div>" +
             '<div><h4>Community</h4><ul>' +
               '<li><a href="' + CFG.discord + '" target="_blank" rel="noopener">Discord</a></li>' +
-              '<li><a href="concept.html#commands">Commands</a></li>' +
-              '<li><a href="suggestions.html">Report a bug</a></li>' +
+              '<li><button class="footer-ip" type="button" data-ip-copy title="Copy the server IP">IP: ' + (CFG.ip || "sg.valoriasmp.fun") + "</button></li>" +
+              '<li><a href="suggestions.html">Suggestions</a></li>' +
+              '<li><a href="' + CFG.discord + '" target="_blank" rel="noopener">Contact staff</a></li>' +
             "</ul></div>" +
           "</div>" +
           '<div class="footer-bottom">' +
             "<span>© " + new Date().getFullYear() + " " + (CFG.name || "Ryzen SMP") + ". Not affiliated with Mojang or Microsoft.</span>" +
-            '<span class="legal"><a href="login.html">Login</a><a href="admin.html">Admin</a><a href="suggestions.html">Contact</a></span>' +
+            '<span class="legal"><a href="rules.html">Rules</a><a href="legal.html#privacy">Privacy</a><a href="legal.html#terms">Terms</a><a href="' + CFG.discord + '" target="_blank" rel="noopener">Contact</a><a href="admin.html">Admin</a></span>' +
           "</div>" +
         "</div>" +
       "</footer>";
@@ -472,7 +477,7 @@
         box.style.opacity = "0";
         document.body.appendChild(box);
         box.select();
-        var ok = document.execCommand("copy");
+        var ok = typeof document.execCommand === "function" ? document.execCommand("copy") : false;
         document.body.removeChild(box);
         ok ? resolve() : reject();
       } catch (err) {
@@ -571,7 +576,9 @@
           showToast("The server IP is not public yet. Join Discord for the announcement.", true);
           return;
         }
-        copyText(ip).then(function () { showToast("Server IP copied: " + ip); });
+        copyText(ip).then(function () { showToast("Server IP copied: " + ip); }).catch(function () {
+          showToast("Copy failed. Select the address and copy it by hand.", true);
+        });
       });
     }
   }
