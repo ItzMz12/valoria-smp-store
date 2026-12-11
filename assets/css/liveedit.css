@@ -48,6 +48,27 @@
   outline-offset: 4px;
 }
 
+/* Pictures and links anywhere on the page */
+
+.le-on img[data-le-img] {
+  cursor: pointer;
+}
+
+.le-on img[data-le-img]:hover {
+  outline: 3px solid var(--le-accent);
+  outline-offset: 2px;
+}
+
+.le-on a[href].le-link {
+  cursor: pointer;
+}
+
+.le-on a[href].le-link:hover {
+  outline: 1px dashed rgba(124, 108, 255, 0.65);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
 /* Banner picture that has no file yet */
 
 .le-on .site-banner.le-empty {
