@@ -36,7 +36,8 @@
     removes: [],
     dirty: false,
     dataDirty: false,
-    wordsDirty: false
+    wordsDirty: false,
+    focusLink: null
   };
 
   /* ---------------- Small helpers ---------------- */
@@ -252,8 +253,9 @@
     bar.innerHTML =
       '<span class="le-dot" aria-hidden="true"></span>' +
       '<strong class="le-title">Edit mode</strong>' +
-      '<span class="le-status" id="le-status">Click any word to change it.</span>' +
+      '<span class="le-status" id="le-status">Click words, pictures or links to change them.</span>' +
       '<div class="le-actions">' +
+        '<button type="button" class="le-btn" id="le-link-btn">Link…</button>' +
         '<button type="button" class="le-btn" id="le-theme">Theme: Blue</button>' +
         '<button type="button" class="le-btn" id="le-add-rank">+ Rank</button>' +
         '<button type="button" class="le-btn" id="le-add-item">+ Item</button>' +
@@ -264,6 +266,10 @@
     document.body.appendChild(bar);
 
     $("le-theme").addEventListener("click", toggleTheme);
+    $("le-link-btn").addEventListener("click", function () {
+      if (state.focusLink) openLink(state.focusLink);
+      else say("Click the words of a link first, then press Link.", "bad");
+    });
     $("le-save").addEventListener("click", save);
     $("le-reload").addEventListener("click", function () {
       if (state.dirty && !window.confirm("Reload the live data and lose your changes?")) return;
@@ -383,7 +389,7 @@
     api(fileUrl()).then(function (file) {
       state.sha = file.sha;
       state.cfg = parseFile(b64decode(file.content || ""));
-      say("Click any word to change it. Click a rank to change its fields.", "ok");
+      say("Click words, pictures or links to change them. Click a rank to change its fields.", "ok");
     }).catch(function (err) {
       say(err.message || "The load failed.", "bad");
     });
@@ -417,6 +423,8 @@
     var dataText = document.querySelectorAll("main [data-text]");
     for (var i = 0; i < dataText.length; i++) {
       (function (el) {
+        if (el.__vlBound) return;
+        el.__vlBound = true;
         var key = el.getAttribute("data-text");
         el.setAttribute("contenteditable", "true");
         el.setAttribute("spellcheck", "false");
@@ -436,6 +444,92 @@
     for (var n = 0; n < nodes.length; n++) wrapTextNode(nodes[n].node);
   }
 
+  /* ---------------- Link addresses ---------------- */
+
+  function enableLinks() {
+    if (!window.ValoriaWords || !window.ValoriaWords.keyedLinks) return;
+    var links = window.ValoriaWords.keyedLinks();
+    for (var i = 0; i < links.length; i++) {
+      var el = links[i].el;
+      el.title = "Click to change where this link goes";
+      el.classList.add("le-link");
+    }
+  }
+
+  function openLink(link) {
+    if ($("le-link")) $("le-link").remove();
+    var key = link.__vlLinkKey || (window.ValoriaWords ? window.ValoriaWords.linkKey(link) : "");
+    var box = document.createElement("div");
+    box.className = "le-modal";
+    box.id = "le-link";
+    box.innerHTML =
+      '<div class="le-modal-card">' +
+        "<h2>Link address</h2>" +
+        "<p>Change where this link goes. A page name like ranks.html, or a full web address.</p>" +
+        '<input class="le-input" id="le-link-url" type="text" spellcheck="false" value="' + esc(link.getAttribute("href") || "") + '">' +
+        '<div class="le-modal-row">' +
+          '<button class="le-btn le-primary" type="button" id="le-link-save">Save link</button>' +
+          '<button class="le-btn le-quiet" type="button" id="le-link-cancel">Cancel</button>' +
+          '<span class="le-status" id="le-link-status"></span>' +
+        "</div>" +
+        '<p class="le-fine">Click the words of the link on the page to change the words. Hold Ctrl and click the link to open this box too.</p>' +
+      "</div>";
+    document.body.appendChild(box);
+
+    function close() { if (box.parentNode) box.remove(); }
+
+    function saveLink() {
+      var value = $("le-link-url").value.trim();
+      if (!value) {
+        $("le-link-status").textContent = "Type an address first.";
+        $("le-link-status").className = "le-status is-bad";
+        return;
+      }
+      link.setAttribute("href", value);
+      if (key) state.pagePatch[key] = value;
+      mark("words");
+      close();
+      say("Link changed. Press Save to publish it.", "ok");
+    }
+
+    $("le-link-save").addEventListener("click", saveLink);
+    $("le-link-cancel").addEventListener("click", close);
+    box.addEventListener("click", function (e) {
+      if (e.target === box) close();
+    });
+    $("le-link-url").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") saveLink();
+      if (e.key === "Escape") close();
+    });
+    $("le-link-url").focus();
+    $("le-link-url").select();
+  }
+
+  /* ---------------- Pictures anywhere ---------------- */
+
+  function enablePictures() {
+    if (!window.ValoriaWords || !window.ValoriaWords.editableImages) return;
+    var images = window.ValoriaWords.editableImages();
+    for (var i = 0; i < images.length; i++) {
+      (function (img) {
+        if (img.__vlPicBound) return;
+        img.__vlPicBound = true;
+        img.setAttribute("data-le-img", "1");
+        img.title = "Click to change this picture";
+        img.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          pickImage(function (path) {
+            img.setAttribute("src", path);
+            var key = window.ValoriaWords.imageKey(img);
+            if (key) state.pagePatch[key] = path;
+            mark("words");
+          });
+        });
+      })(images[i].el);
+    }
+  }
+
   /* ---------------- Banner picture ---------------- */
 
   function enableBanner() {
@@ -445,6 +539,8 @@
     var imgs = document.querySelectorAll("main [data-img]");
     for (var m = 0; m < imgs.length; m++) {
       (function (img) {
+        if (img.__vlBound) return;
+        img.__vlBound = true;
         var key = img.getAttribute("data-img");
         if (!img.getAttribute("src")) img.classList.add("le-empty");
         img.title = "Click to change this picture";
@@ -520,9 +616,14 @@
   function applyWordPatch(words) {
     words = words || {};
     words.pages = words.pages && typeof words.pages === "object" ? words.pages : {};
-    var over = words.pages[state.page] || {};
-    Object.keys(state.pagePatch).forEach(function (key) { over[key] = state.pagePatch[key]; });
-    words.pages[state.page] = over;
+    Object.keys(state.pagePatch).forEach(function (key) {
+      /* The header and the footer use the "shared" set on every page. */
+      var at = key.indexOf("|");
+      var scope = at > 0 ? key.slice(0, at) : state.page;
+      var over = words.pages[scope] || {};
+      over[key] = state.pagePatch[key];
+      words.pages[scope] = over;
+    });
     return words;
   }
 
@@ -603,9 +704,8 @@
 
   function interceptClicks() {
     window.addEventListener("click", function (e) {
-      if (!e.target.closest || !e.target.closest("main")) return;
-      if (e.target.closest(".le-bar, .le-drawer, .le-modal")) return;
-      if (e.target.closest("[contenteditable=true]")) return;
+      if (!e.target.closest || !e.target.closest("main, #site-nav, #site-footer")) return;
+      if (e.target.closest(".le-bar, .le-drawer, .le-modal, .toast, #cart-root")) return;
 
       var add = e.target.closest("[data-add]");
       if (add) {
@@ -625,22 +725,50 @@
         return;
       }
 
-      if (e.target.closest("a")) {
+      /* A picture inside a link: change the picture, do not follow the link. */
+      if (e.target.closest("[data-le-img]")) {
+        e.preventDefault();
+        return;
+      }
+
+      var link = e.target.closest("a[href]");
+      if (link) {
         e.preventDefault();
         e.stopPropagation();
-        say("Links do not work in edit mode. Press Exit to use the site.", "bad");
+        /* A click on the words keeps the caret. Ctrl and click opens the box. */
+        if (e.ctrlKey || e.metaKey || !e.target.closest("[contenteditable=true]")) openLink(link);
+        return;
       }
+
+      if (e.target.closest("[contenteditable=true]")) return;
     }, true);
   }
 
   /* ---------------- Boot ---------------- */
 
+  function enableAll() {
+    enableText();
+    enableBanner();
+    enableLinks();
+    enablePictures();
+  }
+
   function enterEdit() {
     document.documentElement.classList.add("le-on");
     state.cfg = window.VALORIA ? JSON.parse(JSON.stringify(window.VALORIA)) : { ranks: [], items: [] };
-    enableText();
-    enableBanner();
+    enableAll();
+    /* The header and footer arrive after this script on some pages. */
+    document.addEventListener("valoria:rendered", function () {
+      if (document.documentElement.classList.contains("le-on")) enableAll();
+    });
+    setTimeout(function () {
+      if (document.documentElement.classList.contains("le-on")) enableAll();
+    }, 500);
     interceptClicks();
+    document.addEventListener("focusin", function (e) {
+      var link = e.target.closest ? e.target.closest("a[href]") : null;
+      if (link) state.focusLink = link;
+    });
     state.token = read(TOKEN_KEY);
     if (state.token) loadLive();
     else { showKey(); say("Add your GitHub key to save changes."); }
@@ -657,6 +785,7 @@
     esc: esc,
     say: say,
     mark: mark,
+    enableAll: enableAll,
     api: api,
     read: read,
     store: store,
