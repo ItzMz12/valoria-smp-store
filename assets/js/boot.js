@@ -50,4 +50,5 @@
 
   script("liveedit.js");
   script("liveedit-cards.js");
+  script("liveedit-pages.js");
 })();
